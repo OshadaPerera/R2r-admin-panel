@@ -35,3 +35,6 @@ jobs:
 
       - name: Run Prettier
         run: npx prettier --check .
+
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
