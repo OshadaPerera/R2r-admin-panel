@@ -1,0 +1,99 @@
+<x-layouts.app>
+    <div x-data="newsForm">
+        <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
+            <li>
+                <a href="{{ route('news.index') }}" class="text-primary hover:underline">News</a>
+            </li>
+            <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
+                <span>{{ $news ? 'Edit News' : 'Create News' }}</span>
+            </li>
+        </ul>
+
+        <div class="panel">
+            <div class="mb-6">
+                <h5 class="text-xl font-semibold dark:text-white-light">{{ $news ? 'Edit News' : 'Add News' }}</h5>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                    Fill in each language tab. The default language is required; empty ones fall back to it.
+                </p>
+            </div>
+
+            <form x-ref="form" @submit.prevent="submit" enctype="multipart/form-data">
+                @csrf
+                @if ($news)
+                    @method('PUT')
+                @endif
+
+                <div class="space-y-6">
+                    <x-forms.translatable name="title" label="Title" :value="$news?->title" required />
+                    <x-forms.translatable name="excerpt" label="Short Description" type="textarea" :rows="3"
+                        :value="$news?->excerpt" />
+                    <x-forms.translatable name="content" label="Content" type="textarea" :rows="10"
+                        :value="$news?->content" />
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="published_at"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Published Date <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" id="published_at" name="published_at" class="form-input"
+                                value="{{ $news?->published_at->format('Y-m-d') ?? now()->format('Y-m-d') }}" required>
+                        </div>
+
+                        <div>
+                            <label for="status"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                Status <span class="text-danger">*</span>
+                            </label>
+                            <select id="status" name="status" class="form-select" required>
+                                <option value="active" @selected(($news?->status ?? 'active') === 'active')>Active</option>
+                                <option value="inactive" @selected($news?->status === 'inactive')>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="cover_image"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Cover Image
+                        </label>
+                        @if ($news?->cover_image)
+                            <img src="{{ Storage::url($news->cover_image) }}" alt=""
+                                class="mb-3 h-32 rounded-lg object-cover">
+                        @endif
+                        <input type="file" id="cover_image" name="cover_image" accept="image/*" class="form-input">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">JPG, PNG, GIF or WebP, up to 5MB.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                    <a href="{{ route('news.index') }}" class="btn btn-outline-danger">
+                        <i class="fa-solid fa-times mr-2"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary" :disabled="submitting">
+                        <i class="fa-solid fa-save mr-2"></i>
+                        <span x-text="submitting ? 'Saving...' : 'Save News'"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('newsForm', () => ({
+                submitting: false,
+
+                submit() {
+                    this.submitting = true;
+                    submitFormData('{{ $news ? route('news.update', $news) : route('news.store') }}',
+                        new FormData(this.$refs.form)).finally(() => {
+                        this.submitting = false;
+                    });
+                }
+            }));
+        });
+    </script>
+</x-layouts.app>

@@ -1,0 +1,47 @@
+<?php
+
+use App\Models\Language;
+use App\Models\User;
+use Database\Seeders\PermissionSeeder;
+use Spatie\Permission\Models\Role;
+
+beforeEach(function () {
+    $this->seed(PermissionSeeder::class);
+    $user = User::factory()->create();
+    $user->assignRole(Role::create(['name' => 'Super Admin']));
+    $this->actingAs($user);
+});
+
+test('english, sinhala and tamil exist after migrating, english is default', function () {
+    expect(Language::orderBy('sort_order')->pluck('code')->all())->toBe(['en', 'si', 'ta'])
+        ->and(Language::defaultCode())->toBe('en');
+});
+
+test('adding a language adds its input to translatable forms', function () {
+    $this->post('/languages', ['name' => 'French', 'code' => 'fr', 'status' => 'active'])
+        ->assertJsonPath('success', true);
+
+    $this->get('/news/create')->assertSee('name="title[fr]"', false);
+});
+
+test('the default language cannot be deleted', function () {
+    $this->delete('/languages/'.Language::where('code', 'en')->value('id'))->assertStatus(422);
+
+    expect(Language::where('code', 'en')->exists())->toBeTrue();
+});
+
+test('making a language default unsets the previous default', function () {
+    $si = Language::where('code', 'si')->firstOrFail();
+
+    $this->put("/languages/$si->id", ['name' => 'Sinhala', 'status' => 'active', 'is_default' => '1'])
+        ->assertJsonPath('success', true);
+
+    expect(Language::defaultCode())->toBe('si')
+        ->and(Language::where('is_default', true)->count())->toBe(1);
+});
+
+test('the default flag cannot be removed directly', function () {
+    $en = Language::where('code', 'en')->firstOrFail();
+
+    $this->put("/languages/$en->id", ['name' => 'English', 'status' => 'active'])->assertStatus(422);
+});

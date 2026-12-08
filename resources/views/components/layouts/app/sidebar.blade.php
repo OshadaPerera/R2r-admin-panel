@@ -9,6 +9,12 @@
                             <x-layouts.sidebar-link href="{{ route('dashboard') }}" icon='fas-house'
                                 :active="request()->routeIs('dashboard*')">Dashboard</x-layouts.sidebar-link>
 
+                            {{-- News --}}
+                            @can('view news')
+                                <x-layouts.sidebar-link href="{{ route('news.index') }}" icon='fas-newspaper'
+                                    :active="request()->routeIs('news*')">News</x-layouts.sidebar-link>
+                            @endcan
+
                             {{-- Review Management --}}
                             @can('view reviews')
                                 <x-layouts.sidebar-link href="{{ route('reviews.index') }}" icon='fas-star'
@@ -43,6 +49,12 @@
                             @can('view business profile')
                                 <x-layouts.sidebar-link href="{{ route('business-profile.index') }}" icon='fas-building'
                                     :active="request()->routeIs('business.profile')">Business Profile</x-layouts.sidebar-link>
+                            @endcan
+
+                            {{-- Languages --}}
+                            @can('view languages')
+                                <x-layouts.sidebar-link href="{{ route('languages.index') }}" icon='fas-language'
+                                    :active="request()->routeIs('languages*')">Languages</x-layouts.sidebar-link>
                             @endcan
 
                             {{-- User Management --}}

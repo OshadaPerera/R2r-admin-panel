@@ -1,6 +1,20 @@
 <?php
 
 return [
+    'News' => [
+        'view news',
+        'create news',
+        'edit news',
+        'delete news',
+        'activate news',
+        'deactivate news',
+    ],
+    'Languages' => [
+        'view languages',
+        'create languages',
+        'edit languages',
+        'delete languages',
+    ],
     'Gallery' => [
         'view gallery',
         'create gallery',

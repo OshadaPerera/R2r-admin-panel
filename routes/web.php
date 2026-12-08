@@ -3,6 +3,8 @@
 use App\Http\Controllers\BusinessProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\Settings\AppearanceController;
@@ -85,6 +87,30 @@ Route::middleware(['auth'])->group(function () {
         Route::put('/{role}', 'update')->name('update')->middleware('can:edit role');
         Route::delete('/{role}', 'destroy')->name('destroy')->middleware('can:delete role');
     });
+
+    // Language Management Routes (always on: translatable fields depend on them)
+    Route::prefix('languages')->name('languages.')->controller(LanguageController::class)->group(function () {
+        Route::get('/', 'index')->name('index')->middleware('can:view languages');
+        Route::get('/create', 'create')->name('create')->middleware('can:create languages');
+        Route::post('/', 'store')->name('store')->middleware('can:create languages');
+        Route::get('/{language}/edit', 'edit')->name('edit')->middleware('can:edit languages');
+        Route::put('/{language}', 'update')->name('update')->middleware('can:edit languages');
+        Route::delete('/{language}', 'destroy')->name('destroy')->middleware('can:delete languages');
+    });
+
+    if (module_enabled('news')) {
+        // News Management Routes
+        Route::prefix('news')->name('news.')->controller(NewsController::class)->group(function () {
+            Route::get('/', 'index')->name('index')->middleware('can:view news');
+            Route::get('/create', 'create')->name('create')->middleware('can:create news');
+            Route::post('/', 'store')->name('store')->middleware('can:create news');
+            Route::get('/{news}/edit', 'edit')->name('edit')->middleware('can:edit news');
+            Route::put('/{news}', 'update')->name('update')->middleware('can:edit news');
+            Route::delete('/{news}', 'destroy')->name('destroy')->middleware('can:delete news');
+            Route::patch('/{news}/activate', 'activate')->name('activate')->middleware('can:activate news');
+            Route::patch('/{news}/deactivate', 'deactivate')->name('deactivate')->middleware('can:deactivate news');
+        });
+    }
 
     if (module_enabled('business-profile')) {
         // Business Profile Routes

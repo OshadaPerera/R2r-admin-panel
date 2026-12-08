@@ -4,7 +4,7 @@ use App\Models\User;
 use Database\Seeders\PermissionSeeder;
 use Spatie\Permission\Models\Role;
 
-$adminPages = ['/users', '/roles', '/business-profile', '/reviews', '/what-we-do', '/gallery', '/slider', '/videos'];
+$adminPages = ['/users', '/roles', '/business-profile', '/reviews', '/what-we-do', '/gallery', '/slider', '/videos', '/news', '/news/create', '/languages', '/languages/create'];
 
 beforeEach(fn () => $this->seed(PermissionSeeder::class));
 

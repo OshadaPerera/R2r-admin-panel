@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\API\BusinessProfileController;
 use App\Http\Controllers\API\GalleryController;
+use App\Http\Controllers\API\LanguageController;
+use App\Http\Controllers\API\NewsController;
 use App\Http\Controllers\API\ReviewController;
 use App\Http\Controllers\API\SliderController;
 use App\Http\Controllers\API\VideoController;
@@ -10,6 +12,14 @@ use Illuminate\Support\Facades\Route;
 
 // Public API routes - no authentication required
 Route::withoutMiddleware(['auth:sanctum'])->group(function () {
+    Route::get('languages', [LanguageController::class, 'index'])->name('api.languages');
+
+    if (module_enabled('news')) {
+        Route::apiResource('news', NewsController::class)
+            ->only(['index', 'show'])
+            ->names('api.news');
+    }
+
     if (module_enabled('what-we-do')) {
         Route::apiResource('what-we-do', WhatWeDoController::class)
             ->only(['index', 'show'])
