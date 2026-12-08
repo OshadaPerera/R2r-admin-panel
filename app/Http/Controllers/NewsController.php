@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class NewsController extends Controller
 {
@@ -78,6 +79,9 @@ class NewsController extends Controller
             ...Language::rules('title', 'string|max:255'),
             ...Language::rules('excerpt', 'string|max:1000', false),
             ...Language::rules('content', 'string', false),
+            'slug' => ['nullable', 'alpha_dash', 'max:255', Rule::unique('news')->ignore($news->id)],
+            'category' => ['nullable', Rule::in(News::CATEGORIES)],
+            'featured' => 'boolean',
             'cover_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'published_at' => 'required|date',
             'status' => 'required|in:active,inactive',

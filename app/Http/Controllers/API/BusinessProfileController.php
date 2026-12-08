@@ -29,9 +29,14 @@ class BusinessProfileController extends Controller
             // Add storage URL for logo if exists
             $profileData = $businessProfile->toLocalizedArray(Language::requested());
             if ($businessProfile->logo) {
-                $profileData['logo_url'] = Storage::url($businessProfile->logo);
+                $profileData['logo_url'] = Storage::disk('public')->url($businessProfile->logo);
             } else {
                 $profileData['logo_url'] = null;
+            }
+
+            if (! module_enabled('donations')) {
+                unset($profileData['bank_name'], $profileData['account_name'], $profileData['account_number'],
+                    $profileData['bank_branch'], $profileData['bank_branch_code'], $profileData['donation_instructions']);
             }
 
             // Include social media links in response
@@ -39,6 +44,7 @@ class BusinessProfileController extends Controller
                 'facebook' => $businessProfile->facebook_url,
                 'youtube' => $businessProfile->youtube_url,
                 'instagram' => $businessProfile->instagram_url,
+                'tiktok' => $businessProfile->tiktok_url,
                 'whatsapp' => $businessProfile->whatsapp_number ? 'https://wa.me/'.preg_replace('/[^0-9]/', '', $businessProfile->whatsapp_number) : null,
             ];
 

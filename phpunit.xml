@@ -29,5 +29,8 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="MODULE_COMMITTEE" value="true"/>
+        <env name="MODULE_PROGRAMMES" value="true"/>
+        <env name="MODULE_DONATIONS" value="true"/>
     </php>
 </phpunit>

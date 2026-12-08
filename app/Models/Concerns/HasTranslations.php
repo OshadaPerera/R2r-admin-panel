@@ -28,10 +28,18 @@ trait HasTranslations
         return is_string($value) ? $value : null;
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * Translatable fields reduced to $locale; 'all' keeps every translation ({"en": ..., "si": ...}).
+     *
+     * @return array<string, mixed>
+     */
     public function toLocalizedArray(?string $locale): array
     {
         $data = $this->toArray();
+        if ($locale === 'all') {
+            return $data;
+        }
+
         foreach ($this->translatable as $field) {
             $data[$field] = $this->translate($field, $locale);
         }

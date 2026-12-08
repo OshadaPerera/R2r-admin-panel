@@ -31,7 +31,7 @@ class SliderController extends Controller
                 ->orderBy('order')
                 ->get()
                 ->map(function ($slide) {
-                    $slide->media_url = $slide->media_path ? Storage::url($slide->media_path) : null;
+                    $slide->media_url = $slide->media_path ? Storage::disk('public')->url($slide->media_path) : null;
 
                     return $slide->toLocalizedArray(Language::requested());
                 });
@@ -66,7 +66,7 @@ class SliderController extends Controller
             }
 
             // Add storage URL
-            $slide->media_url = $slide->media_path ? Storage::url($slide->media_path) : null;
+            $slide->media_url = $slide->media_path ? Storage::disk('public')->url($slide->media_path) : null;
 
             // Add metadata
             $slide->metadata = [

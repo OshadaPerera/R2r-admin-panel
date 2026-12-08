@@ -43,7 +43,7 @@ abstract class BaseAlbumController extends Controller
             $albums = $query->orderBy('created_at', 'desc')
                 ->paginate($perPage, ['*'], 'page', $page)
                 ->through(function ($album) {
-                    $album->cover_image_url = $album->cover_image ? Storage::url($album->cover_image) : null;
+                    $album->cover_image_url = $album->cover_image ? Storage::disk('public')->url($album->cover_image) : null;
 
                     return $album->toLocalizedArray(Language::requested());
                 });
@@ -91,9 +91,9 @@ abstract class BaseAlbumController extends Controller
             }
 
             // Add storage URLs
-            $album->cover_image_url = $album->cover_image ? Storage::url($album->cover_image) : null;
+            $album->cover_image_url = $album->cover_image ? Storage::disk('public')->url($album->cover_image) : null;
             $album->images->transform(function ($image) {
-                $image->image_url = $image->image_path ? Storage::url($image->image_path) : null;
+                $image->image_url = $image->image_path ? Storage::disk('public')->url($image->image_path) : null;
 
                 return $image;
             });

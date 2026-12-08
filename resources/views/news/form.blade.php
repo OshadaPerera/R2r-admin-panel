@@ -33,6 +33,28 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
+                            <x-forms.input :label="__('Slug')" name="slug" :value="$news?->slug" :placeholder="__('Generated from the title if left blank')" />
+                        </div>
+
+                        <div>
+                            <label for="category"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                {{ __('Category') }}
+                            </label>
+                            <select id="category" name="category" class="form-select">
+                                <option value="">{{ __('None') }}</option>
+                                @foreach (\App\Models\News::CATEGORIES as $category)
+                                    <option value="{{ $category }}" @selected($news?->category === $category)>
+                                        {{ __(ucfirst($category)) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <x-forms.checkbox :label="__('Featured on the news page')" name="featured" value="1" :checked="(bool) $news?->featured" />
+                        </div>
+
+                        <div>
                             <label for="published_at"
                                 class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                 {{ __('Published Date') }} <span class="text-danger">*</span>

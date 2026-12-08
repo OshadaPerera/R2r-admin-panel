@@ -81,6 +81,35 @@
                                 <x-forms.input label="WhatsApp Number" name="whatsapp_number" type="text"
                                     value="{{ old('whatsapp_number', $businessProfile?->whatsapp_number) }}"
                                     placeholder="+44 7414 549888" />
+
+                                <!-- TikTok URL -->
+                                <x-forms.input label="TikTok URL" name="tiktok_url" type="url"
+                                    value="{{ old('tiktok_url', $businessProfile?->tiktok_url) }}" />
+
+                                @if (module_enabled('donations'))
+                                    <div class="md:col-span-2 mt-4">
+                                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-1">
+                                            {{ __('Bank Details for Donations') }}</h3>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                                            {{ __('Shown on the website donation page. Leave blank to hide it.') }}</p>
+                                    </div>
+
+                                    <x-forms.input :label="__('Bank Name')" name="bank_name"
+                                        value="{{ old('bank_name', $businessProfile?->bank_name) }}" />
+                                    <x-forms.input :label="__('Account Name')" name="account_name"
+                                        value="{{ old('account_name', $businessProfile?->account_name) }}" />
+                                    <x-forms.input :label="__('Account Number')" name="account_number"
+                                        value="{{ old('account_number', $businessProfile?->account_number) }}" />
+                                    <x-forms.input :label="__('Branch')" name="bank_branch"
+                                        value="{{ old('bank_branch', $businessProfile?->bank_branch) }}" />
+                                    <x-forms.input :label="__('Branch Code')" name="bank_branch_code"
+                                        value="{{ old('bank_branch_code', $businessProfile?->bank_branch_code) }}" />
+
+                                    <div class="md:col-span-2">
+                                        <x-forms.translatable name="donation_instructions" label="Donation Instructions"
+                                            type="textarea" :rows="3" :value="$businessProfile?->donation_instructions" />
+                                    </div>
+                                @endif
                             </div>
 
                             <!-- Submit Button -->

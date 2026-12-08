@@ -5,7 +5,7 @@ namespace App\Services;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\Laravel\Facades\Image;
+use Intervention\Image\ImageManager; // not the Image facade: Laravel 13's own `image` binding shadows it
 
 class MediaService
 {
@@ -36,7 +36,7 @@ class MediaService
             $path = $directory.'/'.$filename;
 
             // Read the uploaded image
-            $image = Image::read($file->getRealPath());
+            $image = ImageManager::gd()->read($file->getRealPath());
 
             // Resize if dimensions are specified
             if ($maxWidth || $maxHeight) {
@@ -140,7 +140,7 @@ class MediaService
             $path = $directory.'/'.$filename;
 
             // Create thumbnail with cover crop
-            $image = Image::read($file->getRealPath())
+            $image = ImageManager::gd()->read($file->getRealPath())
                 ->cover($width, $height)
                 ->toWebp($quality);
 

@@ -38,7 +38,7 @@ Fix PHPStan errors at the cause (types, dead code). Don't use `@phpstan-ignore`,
 - `routes/web.php` → `app/Http/Controllers/*` — authenticated admin CRUD. Every route is guarded by `->middleware('can:<permission>')`.
 - `routes/api.php` → `app/Http/Controllers/API/*` — public, unauthenticated, mostly `index`/`show` only (reviews also accept `store` from the public site). CORS is prepended to the api group in `bootstrap/app.php`.
 
-**Modules (one install per website):** `config/custom/modules.php` switches content modules on/off per install (`MODULE_VIDEOS=false` etc.). Module keys equal the route prefix and `Str::slug()` of the permission group name. A disabled module's routes (web + api) are not registered, its permission group is removed from `config('custom.permissions')` at boot, and `Gate::before` denies its permissions even for Super Admin, so `@can`-guarded menus/dashboard hide it. Use `module_enabled()` (`app/Helpers/helpers.php`). After toggling, re-run `PermissionSeeder` and `route:cache` if cached.
+**Modules (one install per website):** `config/custom/modules.php` switches content modules on/off per install (`MODULE_VIDEOS=false` etc.). Module keys equal the route prefix and `Str::slug()` of the permission group name. A disabled module's routes (web + api) are not registered, its permission group is removed from `config('custom.permissions')` at boot, and `Gate::before` denies its permissions even for Super Admin, so `@can`-guarded menus/dashboard hide it. Use `module_enabled()` (`app/Helpers/helpers.php`). After toggling, re-run `PermissionSeeder` and `route:cache` if cached. `committee`, `programmes` and `donations` (bank fields on the business profile, no permission group) are RedeemedToRedeem modules and default to off.
 
 **Permissions (spatie/laravel-permission):**
 
@@ -53,6 +53,7 @@ Fix PHPStan errors at the cause (types, dead code). Don't use `@phpstan-ignore`,
 **Conventions:**
 
 - AJAX/JSON responses from admin controllers use the `Response::jsonResponse($success, $message, $data, $status)` macro registered in `AppServiceProvider` (shape: `{success, message, data}`).
+- Public API: `?lang=<code>` returns one language; `?lang=all` (used by the RedeemedToRedeem site) returns every translatable field as its `{code: text}` map. Image URLs come from `Storage::disk('public')->url()`. Allowed website origins: `CORS_ALLOWED_ORIGINS`.
 - `$businessProfile` is added to every view by a view composer in `AppServiceProvider` (not in `boot()` directly, so artisan works without a DB).
 - Activate/deactivate is a common pattern (status field + `PATCH /{id}/activate|deactivate` routes) across reviews, gallery, what-we-do, slider and videos.
 - Layout and sidebar Blade components live in `resources/views/components/layouts/`.

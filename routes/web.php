@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\BusinessProfileController;
+use App\Http\Controllers\CommitteeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\ProgrammeController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\Settings\AppearanceController;
@@ -120,6 +122,32 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/{news}', 'destroy')->name('destroy')->middleware('can:delete news');
             Route::patch('/{news}/activate', 'activate')->name('activate')->middleware('can:activate news');
             Route::patch('/{news}/deactivate', 'deactivate')->name('deactivate')->middleware('can:deactivate news');
+        });
+    }
+
+    if (module_enabled('committee')) {
+        Route::prefix('committee')->name('committee.')->controller(CommitteeController::class)->group(function () {
+            Route::get('/', 'index')->name('index')->middleware('can:view committee');
+            Route::get('/create', 'create')->name('create')->middleware('can:create committee');
+            Route::post('/', 'store')->name('store')->middleware('can:create committee');
+            Route::get('/{member}/edit', 'edit')->name('edit')->middleware('can:edit committee');
+            Route::put('/{member}', 'update')->name('update')->middleware('can:edit committee');
+            Route::delete('/{member}', 'destroy')->name('destroy')->middleware('can:delete committee');
+            Route::patch('/{member}/activate', 'activate')->name('activate')->middleware('can:activate committee');
+            Route::patch('/{member}/deactivate', 'deactivate')->name('deactivate')->middleware('can:deactivate committee');
+        });
+    }
+
+    if (module_enabled('programmes')) {
+        Route::prefix('programmes')->name('programmes.')->controller(ProgrammeController::class)->group(function () {
+            Route::get('/', 'index')->name('index')->middleware('can:view programmes');
+            Route::get('/create', 'create')->name('create')->middleware('can:create programmes');
+            Route::post('/', 'store')->name('store')->middleware('can:create programmes');
+            Route::get('/{programme}/edit', 'edit')->name('edit')->middleware('can:edit programmes');
+            Route::put('/{programme}', 'update')->name('update')->middleware('can:edit programmes');
+            Route::delete('/{programme}', 'destroy')->name('destroy')->middleware('can:delete programmes');
+            Route::patch('/{programme}/activate', 'activate')->name('activate')->middleware('can:activate programmes');
+            Route::patch('/{programme}/deactivate', 'deactivate')->name('deactivate')->middleware('can:deactivate programmes');
         });
     }
 

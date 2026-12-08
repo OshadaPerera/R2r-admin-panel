@@ -55,6 +55,22 @@ return [
         'activate what we do',
         'deactivate what we do',
     ],
+    'Committee' => [
+        'view committee',
+        'create committee',
+        'edit committee',
+        'delete committee',
+        'activate committee',
+        'deactivate committee',
+    ],
+    'Programmes' => [
+        'view programmes',
+        'create programmes',
+        'edit programmes',
+        'delete programmes',
+        'activate programmes',
+        'deactivate programmes',
+    ],
     'Settings' => [
         'edit profile settings',
         'edit password settings',

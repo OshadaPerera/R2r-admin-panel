@@ -25,10 +25,11 @@ class NewsController extends Controller
 
     public function show(Request $request, string $id): JsonResponse
     {
-        $news = News::active()->find($id);
+        // {id} is the numeric id or the slug.
+        $news = News::active()->where(fn ($query) => $query->where('slug', $id)->orWhere('id', $id))->first();
 
         if (! $news) {
-            return Response::jsonResponse(false, 'News not found', ['error' => 'No active news found with the given ID'], 404);
+            return Response::jsonResponse(false, 'News not found', ['error' => 'No active news found with the given ID or slug'], 404);
         }
 
         $locale = Language::requested();
@@ -40,7 +41,7 @@ class NewsController extends Controller
     private function present(News $news, string $locale): array
     {
         return $news->toLocalizedArray($locale) + [
-            'cover_image_url' => $news->cover_image ? Storage::url($news->cover_image) : null,
+            'cover_image_url' => $news->cover_image ? Storage::disk('public')->url($news->cover_image) : null,
         ];
     }
 }

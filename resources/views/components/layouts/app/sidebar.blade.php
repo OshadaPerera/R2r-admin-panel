@@ -45,6 +45,19 @@
                                     :active="request()->routeIs('videos*')">{{ __('Videos') }}</x-layouts.sidebar-link>
                             @endcan
 
+                            {{-- Programmes --}}
+                            @can('view programmes')
+                                <x-layouts.sidebar-link href="{{ route('programmes.index') }}"
+                                    icon='fas-hand-holding-heart'
+                                    :active="request()->routeIs('programmes*')">{{ __('Programmes') }}</x-layouts.sidebar-link>
+                            @endcan
+
+                            {{-- Committee --}}
+                            @can('view committee')
+                                <x-layouts.sidebar-link href="{{ route('committee.index') }}" icon='fas-people-group'
+                                    :active="request()->routeIs('committee*')">{{ __('Committee') }}</x-layouts.sidebar-link>
+                            @endcan
+
                             {{-- Business Profile --}}
                             @can('view business profile')
                                 <x-layouts.sidebar-link href="{{ route('business-profile.index') }}" icon='fas-building'

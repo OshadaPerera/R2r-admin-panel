@@ -34,6 +34,8 @@ class BusinessProfileController extends Controller
             'youtube_url' => 'nullable|url|max:255',
             'instagram_url' => 'nullable|url|max:255',
             'whatsapp_number' => 'nullable|string|max:20',
+            'tiktok_url' => 'nullable|url|max:255',
+            ...$this->donationRules(),
         ], [
             'name.required' => 'Business name is required',
             'email.email' => 'Please enter a valid email address',
@@ -98,6 +100,8 @@ class BusinessProfileController extends Controller
             'youtube_url' => 'nullable|url|max:255',
             'instagram_url' => 'nullable|url|max:255',
             'whatsapp_number' => 'nullable|string|max:20',
+            'tiktok_url' => 'nullable|url|max:255',
+            ...$this->donationRules(),
         ], [
             'name.required' => 'Business name is required',
             'email.email' => 'Please enter a valid email address',
@@ -177,5 +181,26 @@ class BusinessProfileController extends Controller
 
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
+    }
+
+    /**
+     * Bank details for the donations module (off for installs that do not take donations).
+     *
+     * @return array<string, string>
+     */
+    private function donationRules(): array
+    {
+        if (! module_enabled('donations')) {
+            return [];
+        }
+
+        return [
+            'bank_name' => 'nullable|string|max:255',
+            'account_name' => 'nullable|string|max:255',
+            'account_number' => 'nullable|string|max:50',
+            'bank_branch' => 'nullable|string|max:255',
+            'bank_branch_code' => 'nullable|string|max:20',
+            ...Language::rules('donation_instructions', 'string|max:2000', false),
+        ];
     }
 }

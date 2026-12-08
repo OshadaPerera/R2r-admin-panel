@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\API\BusinessProfileController;
+use App\Http\Controllers\API\CommitteeController;
 use App\Http\Controllers\API\GalleryController;
 use App\Http\Controllers\API\LanguageController;
 use App\Http\Controllers\API\NewsController;
+use App\Http\Controllers\API\ProgrammeController;
 use App\Http\Controllers\API\ReviewController;
 use App\Http\Controllers\API\SliderController;
 use App\Http\Controllers\API\VideoController;
@@ -48,6 +50,14 @@ Route::withoutMiddleware(['auth:sanctum'])->group(function () {
         Route::apiResource('slider', SliderController::class)
             ->only(['index', 'show'])
             ->names('api.slider');
+    }
+
+    if (module_enabled('committee')) {
+        Route::get('committee', [CommitteeController::class, 'index'])->name('api.committee.index');
+    }
+
+    if (module_enabled('programmes')) {
+        Route::get('programmes', [ProgrammeController::class, 'index'])->name('api.programmes.index');
     }
 
     if (module_enabled('business-profile')) {

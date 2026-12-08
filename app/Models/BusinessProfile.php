@@ -13,7 +13,7 @@ class BusinessProfile extends Model
     use HasFactory, HasTranslations;
 
     /** @var list<string> */
-    protected array $translatable = ['name', 'address'];
+    protected array $translatable = ['name', 'address', 'donation_instructions'];
 
     protected $table = 'business_profile';
 
@@ -27,7 +27,14 @@ class BusinessProfile extends Model
         'facebook_url',
         'youtube_url',
         'instagram_url',
+        'tiktok_url',
         'whatsapp_number',
+        'bank_name',
+        'account_name',
+        'account_number',
+        'bank_branch',
+        'bank_branch_code',
+        'donation_instructions',
     ];
 
     protected $casts = [
