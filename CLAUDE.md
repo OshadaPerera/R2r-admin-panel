@@ -14,15 +14,22 @@ composer test                # config:clear then artisan test (Pest)
 ./vendor/bin/pest            # what CI runs
 ./vendor/bin/pest tests/Feature/API/BusinessProfileTest.php   # single file
 ./vendor/bin/pest --filter "name of test"                     # single test
-vendor/bin/pint              # PHP formatter (CI lint job)
-npx prettier --write .       # Blade/JS formatter (CI lint job; uses blade + tailwind plugins)
-vendor/bin/phpstan analyse   # Larastan, level 7, app/ only
-npm run build                # Vite production build (CI builds assets before tests)
+vendor/bin/pint              # PHP formatter; CI runs `pint --test`
+npx prettier --write .       # Blade/JS/Markdown formatter (blade + tailwind plugins); CI runs `prettier --check .`
+vendor/bin/phpstan analyse --memory-limit=1G   # Larastan, level 7, app/ only; CI fails on any error
+npm run build                # Vite build; feature tests that render pages 500 without public/build/manifest.json
 php artisan migrate --seed   # needs ADMIN_EMAIL/ADMIN_PASSWORD in .env; creates Super Admin + roles, then PermissionSeeder
 php artisan db:seed --class=PermissionSeeder   # re-sync permissions after editing the config
 ```
 
-Tests run on in-memory SQLite (`phpunit.xml`). CI (`.github/workflows`) runs on PHP 8.4 for pushes/PRs to `main` and `develop`.
+Tests run on in-memory SQLite (`phpunit.xml`), so PHP needs `pdo_sqlite` (plus `fileinfo` and `gd` for uploads).
+
+CI (`.github/workflows`, PHP 8.4, on pushes/PRs to `main` and `develop`) has two jobs, and both must pass:
+
+- `tests.yml`: `npm run build`, then Pest.
+- `lint.yml`: `pint --test`, `prettier --check .`, then PHPStan. These only check; nothing is auto-fixed. Before pushing, run Pint, Prettier and PHPStan locally. The Blade Prettier plugin sometimes needs a second `--write` pass before `--check` is clean.
+
+Fix PHPStan errors at the cause (types, dead code). Don't use `@phpstan-ignore`, a baseline, or casts to silence them.
 
 ## Architecture
 
