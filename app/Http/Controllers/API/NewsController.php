@@ -15,7 +15,7 @@ class NewsController extends Controller
     /** ?lang=si picks the language; missing translations fall back to the default language. */
     public function index(Request $request): JsonResponse
     {
-        $locale = $request->string('lang')->toString() ?: Language::defaultCode();
+        $locale = Language::requested();
 
         $news = News::active()->orderByDesc('published_at')->get()
             ->map(fn (News $item) => $this->present($item, $locale));
@@ -31,7 +31,7 @@ class NewsController extends Controller
             return Response::jsonResponse(false, 'News not found', ['error' => 'No active news found with the given ID'], 404);
         }
 
-        $locale = $request->string('lang')->toString() ?: Language::defaultCode();
+        $locale = Language::requested();
 
         return Response::jsonResponse(true, 'News retrieved successfully', ['news' => $this->present($news, $locale)]);
     }

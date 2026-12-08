@@ -18,10 +18,10 @@ test('business profile api returns 404 when no profile exists', function () {
 
 test('business profile api returns profile data when exists', function () {
     $businessProfile = BusinessProfile::factory()->create([
-        'name' => 'Test Business',
+        'name' => ['en' => 'Test Business'],
         'email' => 'test@example.com',
         'phone' => '+1234567890',
-        'address' => '123 Test Street',
+        'address' => ['en' => '123 Test Street'],
     ]);
 
     $response = $this->getJson('/api/business-profile');
@@ -42,7 +42,7 @@ test('business profile api includes logo_url when logo exists', function () {
     Storage::fake('public');
 
     $businessProfile = BusinessProfile::factory()->create([
-        'name' => 'Test Business',
+        'name' => ['en' => 'Test Business'],
         'logo' => 'business_logos/test-logo.png',
     ]);
 
@@ -55,7 +55,7 @@ test('business profile api includes logo_url when logo exists', function () {
 
 test('business profile api includes social links', function () {
     $businessProfile = BusinessProfile::factory()->create([
-        'name' => 'Test Business',
+        'name' => ['en' => 'Test Business'],
         'facebook_url' => 'https://facebook.com/test',
         'youtube_url' => 'https://youtube.com/test',
         'instagram_url' => 'https://instagram.com/test',
@@ -73,7 +73,7 @@ test('business profile api includes social links', function () {
 
 test('business profile api formats whatsapp number correctly', function () {
     $businessProfile = BusinessProfile::factory()->create([
-        'name' => 'Test Business',
+        'name' => ['en' => 'Test Business'],
         'whatsapp_number' => '+44 7414 549888',
     ]);
 
@@ -85,7 +85,7 @@ test('business profile api formats whatsapp number correctly', function () {
 
 test('business profile api returns null for missing social links', function () {
     $businessProfile = BusinessProfile::factory()->create([
-        'name' => 'Test Business',
+        'name' => ['en' => 'Test Business'],
         'facebook_url' => null,
         'youtube_url' => null,
         'instagram_url' => null,
@@ -99,4 +99,15 @@ test('business profile api returns null for missing social links', function () {
         ->assertJsonPath('data.business_profile.social_links.youtube', null)
         ->assertJsonPath('data.business_profile.social_links.instagram', null)
         ->assertJsonPath('data.business_profile.social_links.whatsapp', null);
+});
+
+test('business profile api returns the requested language with fallback', function () {
+    BusinessProfile::factory()->create([
+        'name' => ['en' => 'Redeemed', 'si' => 'මිදුණු'],
+        'address' => ['en' => 'Colombo'],
+    ]);
+
+    $this->getJson('/api/business-profile?lang=si')
+        ->assertJsonPath('data.business_profile.name', 'මිදුණු')
+        ->assertJsonPath('data.business_profile.address', 'Colombo');
 });

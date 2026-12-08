@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Models\Language;
 use App\Models\Video;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
@@ -22,7 +23,7 @@ class VideoController extends Controller
                 ->get();
 
             return Response::jsonResponse(true, 'Videos retrieved successfully', [
-                'videos' => $videos,
+                'videos' => $videos->map(fn (Video $video) => $video->toLocalizedArray(Language::requested())),
             ]);
         } catch (\Throwable $e) {
             Log::error('Error retrieving videos: '.$e->getMessage());
@@ -50,7 +51,7 @@ class VideoController extends Controller
             }
 
             return Response::jsonResponse(true, 'Video details retrieved successfully', [
-                'video' => $video,
+                'video' => $video->toLocalizedArray(Language::requested()),
             ]);
         } catch (\Throwable $e) {
             Log::error('Error retrieving video details: '.$e->getMessage());

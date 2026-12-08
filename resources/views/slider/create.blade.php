@@ -93,17 +93,7 @@
                         </template>
                     </div>
 
-                    {{-- Alt Text --}}
-                    <div>
-                        <label for="alt_text" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Alt Text / Description
-                        </label>
-                        <input type="text" id="alt_text" name="alt_text" x-model="formData.alt_text"
-                            class="form-input" placeholder="Enter alt text for accessibility">
-                        <template x-if="errors.alt_text">
-                            <p class="text-danger text-xs mt-1" x-text="errors.alt_text[0]"></p>
-                        </template>
-                    </div>
+                    <x-forms.translatable name="alt_text" label="Alt Text / Description" />
 
                     {{-- Screen Size --}}
                     <div>
@@ -144,8 +134,7 @@
                         <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                             Status <span class="text-danger">*</span>
                         </label>
-                        <select id="status" name="status" x-model="formData.status" class="form-select"
-                            required>
+                        <select id="status" name="status" x-model="formData.status" class="form-select" required>
                             <option value="active">Active</option>
                             <option value="inactive">Inactive</option>
                         </select>
@@ -176,7 +165,6 @@
             Alpine.data('slideCreate', () => ({
                 formData: {
                     type: 'image',
-                    alt_text: '',
                     screen_size: 'large',
                     status: 'active'
                 },
@@ -245,7 +233,7 @@
                     const formData = new FormData();
                     formData.append('_token', '{{ csrf_token() }}');
                     formData.append('type', this.formData.type);
-                    formData.append('alt_text', this.formData.alt_text);
+                    appendTranslations(formData);
                     formData.append('screen_size', this.formData.screen_size);
                     formData.append('status', this.formData.status);
 

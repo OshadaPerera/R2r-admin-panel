@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,6 +13,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Album extends Model
 {
+    use HasTranslations;
+
+    /** @var list<string> */
+    protected array $translatable = ['title', 'description'];
+
     protected $fillable = [
         'id',
         'title',

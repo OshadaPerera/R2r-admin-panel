@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Models\Language;
 use App\Models\SliderSlide;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
@@ -32,7 +33,7 @@ class SliderController extends Controller
                 ->map(function ($slide) {
                     $slide->media_url = $slide->media_path ? Storage::url($slide->media_path) : null;
 
-                    return $slide;
+                    return $slide->toLocalizedArray(Language::requested());
                 });
 
             return Response::jsonResponse(true, 'Slides retrieved successfully', [
@@ -75,7 +76,7 @@ class SliderController extends Controller
             ];
 
             return Response::jsonResponse(true, 'Slide details retrieved successfully', [
-                'slide' => $slide,
+                'slide' => $slide->toLocalizedArray(Language::requested()),
             ]);
         } catch (\Throwable $e) {
             Log::error('Error retrieving slide details: '.$e->getMessage());

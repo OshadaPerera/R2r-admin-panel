@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Video extends Model
 {
+    use HasTranslations;
+
+    /** @var list<string> */
+    protected array $translatable = ['title'];
+
     protected $fillable = [
         'title',
         'url',

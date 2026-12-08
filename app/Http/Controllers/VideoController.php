@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Language;
 use App\Models\Video;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -43,7 +44,7 @@ class VideoController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'title' => 'nullable|string|max:255',
+            ...Language::rules('title', 'string|max:255', false),
             'url' => 'required|url|max:500',
             'status' => 'required|in:active,inactive',
         ]);
@@ -77,7 +78,7 @@ class VideoController extends Controller
     public function update(Request $request, Video $video): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'title' => 'nullable|string|max:255',
+            ...Language::rules('title', 'string|max:255', false),
             'url' => 'required|url|max:500',
             'status' => 'required|in:active,inactive',
         ]);

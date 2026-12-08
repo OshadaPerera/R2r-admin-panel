@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\Album;
+use App\Models\Language;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -44,7 +45,7 @@ abstract class BaseAlbumController extends Controller
                 ->through(function ($album) {
                     $album->cover_image_url = $album->cover_image ? Storage::url($album->cover_image) : null;
 
-                    return $album;
+                    return $album->toLocalizedArray(Language::requested());
                 });
 
             return Response::jsonResponse(true, 'Albums retrieved successfully', [
@@ -106,7 +107,7 @@ abstract class BaseAlbumController extends Controller
             ];
 
             return Response::jsonResponse(true, 'Album details retrieved successfully', [
-                'album' => $album,
+                'album' => $album->toLocalizedArray(Language::requested()),
             ]);
         } catch (\Throwable $e) {
             Log::error('Error retrieving album details: '.$e->getMessage());

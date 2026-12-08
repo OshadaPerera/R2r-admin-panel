@@ -33,8 +33,7 @@
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <!-- Business Name -->
-                                <x-forms.input label="Business Name" name="name" type="text"
-                                    value="{{ old('name', $businessProfile?->name) }}" required />
+                                <x-forms.translatable name="name" label="Business Name" :value="$businessProfile?->name" required />
 
                                 <!-- Contact Number -->
                                 <x-forms.input label="Contact Number" name="phone" type="text"
@@ -56,9 +55,8 @@
                                 @endif
 
                                 <!-- Address -->
-                                <x-forms.textarea label="Address" name="address" rows="3">
-                                    {{ old('address', $businessProfile?->address) }}
-                                </x-forms.textarea>
+                                <x-forms.translatable name="address" label="Address" type="textarea" :rows="3"
+                                    :value="$businessProfile?->address" />
 
                                 <!-- Social Media Links -->
                                 <div class="md:col-span-2 mt-4">

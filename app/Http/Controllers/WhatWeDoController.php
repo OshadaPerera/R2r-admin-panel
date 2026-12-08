@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Album;
 use App\Models\AlbumImage;
+use App\Models\Language;
 use App\Services\AlbumService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -46,8 +47,8 @@ class WhatWeDoController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            ...Language::rules('title', 'string|max:255'),
+            ...Language::rules('description', 'string', false),
             'cover_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // 5MB max
             'status' => 'required|in:active,inactive',
         ]);
@@ -105,8 +106,8 @@ class WhatWeDoController extends Controller
     public function update(Request $request, Album $whatWeDo): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            ...Language::rules('title', 'string|max:255'),
+            ...Language::rules('description', 'string', false),
             'cover_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // 5MB max
             'status' => 'required|in:active,inactive',
         ]);

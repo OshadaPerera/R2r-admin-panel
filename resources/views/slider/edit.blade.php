@@ -65,7 +65,7 @@
                                 <div class="relative inline-block" x-show="!mediaPreview">
                                     @if ($slide->type === 'image')
                                         <img src="{{ asset('storage/' . $slide->media_path) }}"
-                                            alt="{{ $slide->alt_text ?? 'Current slide' }}"
+                                            alt="{{ $slide->translate('alt_text') ?? 'Current slide' }}"
                                             class="h-32 w-auto rounded-lg border border-gray-300 dark:border-gray-600">
                                     @else
                                         <video src="{{ asset('storage/' . $slide->media_path) }}"
@@ -116,17 +116,7 @@
                         </template>
                     </div>
 
-                    {{-- Alt Text --}}
-                    <div>
-                        <label for="alt_text" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Alt Text / Description
-                        </label>
-                        <input type="text" id="alt_text" name="alt_text" x-model="formData.alt_text"
-                            class="form-input" placeholder="Enter alt text for accessibility">
-                        <template x-if="errors.alt_text">
-                            <p class="text-danger text-xs mt-1" x-text="errors.alt_text[0]"></p>
-                        </template>
-                    </div>
+                    <x-forms.translatable name="alt_text" label="Alt Text / Description" :value="$slide->alt_text" />
 
                     {{-- Screen Size --}}
                     <div>
@@ -147,8 +137,8 @@
                             </label>
                             <label
                                 class="flex items-center p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors">
-                                <input type="radio" name="screen_size" value="large"
-                                    x-model="formData.screen_size" class="form-radio" required>
+                                <input type="radio" name="screen_size" value="large" x-model="formData.screen_size"
+                                    class="form-radio" required>
                                 <div class="ml-3">
                                     <span class="font-medium text-gray-700 dark:text-gray-300">For larger screens
                                         (>768px)</span>
@@ -199,7 +189,6 @@
             Alpine.data('slideEdit', () => ({
                 formData: {
                     type: '{{ $slide->type }}',
-                    alt_text: '{{ $slide->alt_text ?? '' }}',
                     screen_size: '{{ $slide->screen_size }}',
                     status: '{{ $slide->status }}'
                 },
@@ -285,7 +274,7 @@
                     formData.append('_token', '{{ csrf_token() }}');
                     formData.append('_method', 'PUT');
                     formData.append('type', this.formData.type);
-                    formData.append('alt_text', this.formData.alt_text);
+                    appendTranslations(formData);
                     formData.append('screen_size', this.formData.screen_size);
                     formData.append('status', this.formData.status);
 

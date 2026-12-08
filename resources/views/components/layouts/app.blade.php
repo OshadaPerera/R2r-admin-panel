@@ -11,7 +11,7 @@
     @if ($businessProfile && $businessProfile->logo)
         <link rel="icon" type="image/png" href="{{ Storage::url($businessProfile->logo) }}">
     @endif
-    <title>{{ $businessProfile ? $businessProfile->name : config('app.name') }}</title>
+    <title>{{ $businessProfile ? $businessProfile->translate('name') : config('app.name') }}</title>
     <style>
         .loading-overlay {
             position: fixed;
@@ -171,6 +171,11 @@
                         .toUpperCase()); // Capitalize the first letter of each word
             });
         });
+
+        // Copies the per-language inputs (forms.translatable component) into a FormData built field by field.
+        function appendTranslations(formData) {
+            document.querySelectorAll('[data-translatable]').forEach((el) => formData.append(el.name, el.value));
+        }
 
         // Global submit function to submit form data
         async function submitFormData(url, formData, event = null) {

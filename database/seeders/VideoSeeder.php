@@ -13,19 +13,19 @@ class VideoSeeder extends Seeder
     public function run(): void
     {
         Video::create([
-            'title' => 'Sample Video 1',
+            'title' => ['en' => 'Sample Video 1'],
             'url' => 'https://www.youtube.com/embed/dQw4w9WgXcQ',
             'status' => 'active',
         ]);
 
         Video::create([
-            'title' => 'Sample Video 2',
+            'title' => ['en' => 'Sample Video 2'],
             'url' => 'https://www.youtube.com/embed/9bZkp7q19f0',
             'status' => 'active',
         ]);
 
         Video::create([
-            'title' => 'Sample Video 3',
+            'title' => ['en' => 'Sample Video 3'],
             'url' => 'https://www.youtube.com/embed/jNQXAC9IVRw',
             'status' => 'inactive',
         ]);

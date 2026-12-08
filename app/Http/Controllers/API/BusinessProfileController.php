@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\BusinessProfile;
+use App\Models\Language;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -26,7 +27,7 @@ class BusinessProfileController extends Controller
             }
 
             // Add storage URL for logo if exists
-            $profileData = $businessProfile->toArray();
+            $profileData = $businessProfile->toLocalizedArray(Language::requested());
             if ($businessProfile->logo) {
                 $profileData['logo_url'] = Storage::url($businessProfile->logo);
             } else {

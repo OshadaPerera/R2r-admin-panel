@@ -2,6 +2,7 @@
 
 use App\Models\News;
 use App\Models\User;
+use App\Models\Video;
 use Database\Seeders\PermissionSeeder;
 use Spatie\Permission\Models\Role;
 
@@ -54,4 +55,26 @@ test('api returns the requested language and falls back to the default', functio
     $this->getJson('/api/news?lang=si')->assertJsonCount(1, 'data.news')->assertJsonPath('data.news.0.title', 'ආයුබෝවන්');
     $this->getJson('/api/news?lang=ta')->assertJsonPath('data.news.0.title', 'Hello');
     $this->getJson('/api/news')->assertJsonPath('data.news.0.title', 'Hello');
+});
+
+test('existing modules accept per-language input and the api localizes it', function () {
+    $this->post('/videos', [
+        'title' => ['en' => 'Sermon', 'ta' => 'பிரசங்கம்'],
+        'url' => 'https://www.youtube.com/embed/abc',
+        'status' => 'active',
+    ])->assertJsonPath('success', true);
+
+    $this->getJson('/api/videos?lang=ta')->assertJsonPath('data.videos.0.title', 'பிரசங்கம்');
+    $this->getJson('/api/videos?lang=si')->assertJsonPath('data.videos.0.title', 'Sermon');
+    $this->get('/videos/'.Video::first()->id.'/edit')->assertOk()->assertSee('பிரசங்கம்');
+});
+
+test('gallery albums store titles per language', function () {
+    $this->post('/gallery', [
+        'title' => ['en' => 'Camp', 'si' => 'කඳවුර'],
+        'status' => 'active',
+    ])->assertJsonPath('success', true);
+
+    $this->getJson('/api/gallery?lang=si')->assertJsonPath('data.albums.0.title', 'කඳවුර');
+    $this->get('/gallery')->assertOk()->assertSee('Camp');
 });

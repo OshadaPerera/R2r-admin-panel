@@ -6,7 +6,7 @@
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
                 <a href="{{ route('what-we-do.show', $album) }}"
-                    class="text-primary hover:underline">{{ $album->title }}</a>
+                    class="text-primary hover:underline">{{ $album->translate('title') }}</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
                 <span>Edit</span>
@@ -24,30 +24,9 @@
                 @method('PUT')
 
                 <div class="space-y-6">
-                    {{-- Title --}}
-                    <div>
-                        <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Album Title <span class="text-danger">*</span>
-                        </label>
-                        <input type="text" id="title" name="title" x-model="formData.title" class="form-input"
-                            placeholder="Enter album title" required>
-                        <template x-if="errors.title">
-                            <p class="text-danger text-xs mt-1" x-text="errors.title[0]"></p>
-                        </template>
-                    </div>
+                    <x-forms.translatable name="title" label="Album Title" :value="$album->title" required />
 
-                    {{-- Description --}}
-                    <div>
-                        <label for="description"
-                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Description
-                        </label>
-                        <textarea id="description" name="description" x-model="formData.description" rows="4" class="form-textarea"
-                            placeholder="Enter album description"></textarea>
-                        <template x-if="errors.description">
-                            <p class="text-danger text-xs mt-1" x-text="errors.description[0]"></p>
-                        </template>
-                    </div>
+                    <x-forms.translatable name="description" label="Description" type="textarea" :value="$album->description" />
 
                     {{-- Cover Image --}}
                     <div>
@@ -126,8 +105,6 @@
         document.addEventListener('alpine:init', () => {
             Alpine.data('albumEdit', () => ({
                 formData: {
-                    title: '{{ $album->title }}',
-                    description: '{{ $album->description }}',
                     status: '{{ $album->status }}'
                 },
                 coverImageFile: null,
@@ -157,8 +134,7 @@
                     const formData = new FormData();
                     formData.append('_token', '{{ csrf_token() }}');
                     formData.append('_method', 'PUT');
-                    formData.append('title', this.formData.title);
-                    formData.append('description', this.formData.description);
+                    appendTranslations(formData);
                     formData.append('status', this.formData.status);
 
                     if (this.coverImageFile) {

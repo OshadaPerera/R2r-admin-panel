@@ -15,16 +15,16 @@ class AlbumSeeder extends Seeder
     {
         // Create gallery albums
         $galleryAlbum1 = Album::create([
-            'title' => 'Summer Collection 2025',
-            'description' => 'Beautiful summer memories captured in stunning photos',
+            'title' => ['en' => 'Summer Collection 2025'],
+            'description' => ['en' => 'Beautiful summer memories captured in stunning photos'],
             'type' => 'gallery',
             'status' => 'active',
             'cover_image' => null,
         ]);
 
         $galleryAlbum2 = Album::create([
-            'title' => 'Nature Photography',
-            'description' => 'Exploring the beauty of nature through our lens',
+            'title' => ['en' => 'Nature Photography'],
+            'description' => ['en' => 'Exploring the beauty of nature through our lens'],
             'type' => 'gallery',
             'status' => 'active',
             'cover_image' => null,
@@ -32,16 +32,16 @@ class AlbumSeeder extends Seeder
 
         // Create whatwedo albums
         $whatwedoAlbum1 = Album::create([
-            'title' => 'Web Development Projects',
-            'description' => 'Showcasing our latest web development work',
+            'title' => ['en' => 'Web Development Projects'],
+            'description' => ['en' => 'Showcasing our latest web development work'],
             'type' => 'whatwedo',
             'status' => 'active',
             'cover_image' => null,
         ]);
 
         $whatwedoAlbum2 = Album::create([
-            'title' => 'Mobile App Development',
-            'description' => 'Our portfolio of mobile applications',
+            'title' => ['en' => 'Mobile App Development'],
+            'description' => ['en' => 'Our portfolio of mobile applications'],
             'type' => 'whatwedo',
             'status' => 'active',
             'cover_image' => null,

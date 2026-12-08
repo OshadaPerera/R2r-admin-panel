@@ -15,7 +15,7 @@
                     <img src="{{ Storage::url($businessProfile->logo) }}" alt="Logo" class="h-8 w-auto mr-3">
                 @endif
                 <div class="font-semibold text-xl text-blue-600 dark:text-blue-400">
-                    {{ $businessProfile ? $businessProfile->name : config('app.name') }}
+                    {{ $businessProfile ? $businessProfile->translate('name') : config('app.name') }}
                 </div>
             </div>
         </div>

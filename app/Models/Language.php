@@ -32,9 +32,16 @@ class Language extends Model
 
     public static function defaultCode(): string
     {
-        $code = static::where('is_default', true)->value('code');
+        // once(): translate() falls back to this for every field of every row.
+        $code = once(fn () => static::where('is_default', true)->value('code'));
 
         return is_string($code) ? $code : (string) config('app.fallback_locale');
+    }
+
+    /** The language the public API was asked for (?lang=si), else the default. */
+    public static function requested(): string
+    {
+        return request()->string('lang')->toString() ?: static::defaultCode();
     }
 
     /**

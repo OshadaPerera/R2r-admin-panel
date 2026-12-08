@@ -18,7 +18,8 @@
                         @if ($slide->type === 'image')
                             @if ($slide->media_path)
                                 <img src="{{ asset('storage/' . $slide->media_path) }}"
-                                    alt="{{ $slide->alt_text ?? 'Slide image' }}" class="w-full h-full object-cover">
+                                    alt="{{ $slide->translate('alt_text') ?? 'Slide image' }}"
+                                    class="w-full h-full object-cover">
                             @else
                                 <div class="w-full h-full flex items-center justify-center">
                                     <i class="fa-solid fa-image text-gray-300 dark:text-gray-600 text-6xl"></i>
@@ -103,11 +104,11 @@
                         </div>
                     </div>
 
-                    @if ($slide->alt_text)
+                    @if ($slide->translate('alt_text'))
                         <div class="mb-4">
                             <h6 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Alt Text /
                                 Description</h6>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">{{ $slide->alt_text }}</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">{{ $slide->translate('alt_text') }}</p>
                         </div>
                     @endif
 

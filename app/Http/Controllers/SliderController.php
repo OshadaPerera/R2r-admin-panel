@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Language;
 use App\Models\SliderSlide;
 use App\Services\SliderService;
 use Illuminate\Contracts\View\View;
@@ -61,7 +62,7 @@ class SliderController extends Controller
         // Build validation rules based on type
         $rules = [
             'type' => 'required|in:image,video',
-            'alt_text' => 'nullable|string|max:255',
+            ...Language::rules('alt_text', 'string|max:255', false),
             'screen_size' => 'required|in:small,large',
             'status' => 'required|in:active,inactive',
         ];
@@ -150,7 +151,7 @@ class SliderController extends Controller
         // Build validation rules based on type
         $rules = [
             'type' => 'required|in:image,video',
-            'alt_text' => 'nullable|string|max:255',
+            ...Language::rules('alt_text', 'string|max:255', false),
             'screen_size' => 'required|in:small,large',
             'status' => 'required|in:active,inactive',
         ];

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -11,6 +12,11 @@ use Illuminate\Support\Facades\Storage;
  */
 class SliderSlide extends Model
 {
+    use HasTranslations;
+
+    /** @var list<string> */
+    protected array $translatable = ['alt_text'];
+
     protected $fillable = [
         'id',
         'type',

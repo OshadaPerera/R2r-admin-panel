@@ -85,7 +85,7 @@
                             {{-- Video Details --}}
                             <div class="p-5">
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2 line-clamp-1">
-                                    {{ $video->title ?: 'Untitled Video' }}
+                                    {{ $video->translate('title') ?: 'Untitled Video' }}
                                 </h3>
 
                                 <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-1 break-all">

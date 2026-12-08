@@ -19,30 +19,9 @@
                 @csrf
 
                 <div class="space-y-6">
-                    {{-- Title --}}
-                    <div>
-                        <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Album Title <span class="text-danger">*</span>
-                        </label>
-                        <input type="text" id="title" name="title" x-model="formData.title" class="form-input"
-                            placeholder="Enter album title" required>
-                        <template x-if="errors.title">
-                            <p class="text-danger text-xs mt-1" x-text="errors.title[0]"></p>
-                        </template>
-                    </div>
+                    <x-forms.translatable name="title" label="Album Title" required />
 
-                    {{-- Description --}}
-                    <div>
-                        <label for="description"
-                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Description
-                        </label>
-                        <textarea id="description" name="description" x-model="formData.description" rows="4" class="form-textarea"
-                            placeholder="Enter album description"></textarea>
-                        <template x-if="errors.description">
-                            <p class="text-danger text-xs mt-1" x-text="errors.description[0]"></p>
-                        </template>
-                    </div>
+                    <x-forms.translatable name="description" label="Description" type="textarea" />
 
                     {{-- Cover Image --}}
                     <div>
@@ -108,8 +87,6 @@
         document.addEventListener('alpine:init', () => {
             Alpine.data('albumCreate', () => ({
                 formData: {
-                    title: '',
-                    description: '',
                     status: 'active'
                 },
                 coverImageFile: null,
@@ -138,8 +115,7 @@
 
                     const formData = new FormData();
                     formData.append('_token', '{{ csrf_token() }}');
-                    formData.append('title', this.formData.title);
-                    formData.append('description', this.formData.description);
+                    appendTranslations(formData);
                     formData.append('status', this.formData.status);
 
                     if (this.coverImageFile) {

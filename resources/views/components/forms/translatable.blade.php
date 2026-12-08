@@ -34,11 +34,12 @@
         <div x-show="tab === '{{ $language->code }}'">
             @if ($type === 'textarea')
                 <textarea name="{{ $name }}[{{ $language->code }}]" rows="{{ $rows }}" lang="{{ $language->code }}"
-                    aria-label="{{ $label }} ({{ $language->name }})" placeholder="{{ $placeholder }}" class="form-textarea">{{ $value[$language->code] ?? '' }}</textarea>
+                    data-translatable aria-label="{{ $label }} ({{ $language->name }})" placeholder="{{ $placeholder }}"
+                    class="form-textarea">{{ $value[$language->code] ?? '' }}</textarea>
             @else
                 <input type="text" name="{{ $name }}[{{ $language->code }}]" lang="{{ $language->code }}"
-                    aria-label="{{ $label }} ({{ $language->name }})" placeholder="{{ $placeholder }}"
-                    value="{{ $value[$language->code] ?? '' }}" class="form-input">
+                    data-translatable aria-label="{{ $label }} ({{ $language->name }})"
+                    placeholder="{{ $placeholder }}" value="{{ $value[$language->code] ?? '' }}" class="form-input">
             @endif
         </div>
     @endforeach

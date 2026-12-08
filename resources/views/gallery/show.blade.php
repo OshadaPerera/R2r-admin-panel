@@ -5,7 +5,7 @@
                 <a href="{{ route('gallery.index') }}" class="text-primary hover:underline">Gallery</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
-                <span>{{ $album->title }}</span>
+                <span>{{ $album->translate('title') }}</span>
             </li>
         </ul>
 
@@ -16,8 +16,8 @@
                 <div class="md:w-1/3">
                     <div class="aspect-video rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
                         @if ($album->cover_image)
-                            <img src="{{ asset('storage/' . $album->cover_image) }}" alt="{{ $album->title }}"
-                                class="w-full h-full object-cover">
+                            <img src="{{ asset('storage/' . $album->cover_image) }}"
+                                alt="{{ $album->translate('title') }}" class="w-full h-full object-cover">
                         @else
                             <div class="w-full h-full flex items-center justify-center">
                                 <i class="fa-solid fa-image text-gray-300 dark:text-gray-600 text-6xl"></i>
@@ -30,7 +30,8 @@
                 <div class="md:w-2/3">
                     <div class="flex items-start justify-between mb-4">
                         <div>
-                            <h5 class="text-2xl font-semibold dark:text-white-light mb-2">{{ $album->title }}</h5>
+                            <h5 class="text-2xl font-semibold dark:text-white-light mb-2">
+                                {{ $album->translate('title') }}</h5>
                             <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
                                 <span>
                                     @if ($album->status === 'active')
@@ -63,10 +64,11 @@
                         </div>
                     </div>
 
-                    @if ($album->description)
+                    @if ($album->translate('description'))
                         <div class="mb-4">
                             <h6 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Description</h6>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">{{ $album->description }}</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">{{ $album->translate('description') }}
+                            </p>
                         </div>
                     @endif
                 </div>

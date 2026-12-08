@@ -54,8 +54,9 @@
                             {{-- Cover Image --}}
                             <div class="relative bg-gray-100 dark:bg-gray-700 w-full h-48">
                                 @if ($album->cover_image)
-                                    <img src="{{ asset('storage/' . $album->cover_image) }}" alt="{{ $album->title }}"
-                                        class="w-full h-full object-contain" style="height: 12rem;">
+                                    <img src="{{ asset('storage/' . $album->cover_image) }}"
+                                        alt="{{ $album->translate('title') }}" class="w-full h-full object-contain"
+                                        style="height: 12rem;">
                                 @else
                                     <div class="w-full flex items-center justify-center" style="height: 12rem;">
                                         <i class="fa-solid fa-image text-gray-300 dark:text-gray-600 text-5xl"></i>
@@ -93,12 +94,12 @@
                             {{-- Album Details --}}
                             <div class="p-5">
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2 line-clamp-1">
-                                    {{ $album->title }}
+                                    {{ $album->translate('title') }}
                                 </h3>
 
-                                @if ($album->description)
+                                @if ($album->translate('description'))
                                     <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
-                                        {{ $album->description }}
+                                        {{ $album->translate('description') }}
                                     </p>
                                 @endif
 
