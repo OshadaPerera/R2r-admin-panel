@@ -1,7 +1,8 @@
 <x-layouts.app>
     <!-- Breadcrumbs -->
     <div class="mb-6 flex items-center text-sm">
-        <a href="{{ route('business-profile.index') }}" class="text-blue-600 dark:text-blue-400 hover:underline">{{ __('Business Profile') }}</a>
+        <a href="{{ route('business-profile.index') }}"
+            class="text-blue-600 dark:text-blue-400 hover:underline">{{ __('Business Profile') }}</a>
         {{-- <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mx-2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
@@ -11,7 +12,8 @@
     <!-- Page Title -->
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">{{ __('Business Profile') }}</h1>
-        <p class="text-gray-600 dark:text-gray-400 mt-1">{{ __('Update your business details and contact information') }}</p>
+        <p class="text-gray-600 dark:text-gray-400 mt-1">{{ __('Update your business details and contact information') }}
+        </p>
     </div>
 
     <div class="p-6">
@@ -19,9 +21,11 @@
 
             <!-- Main Content -->
             <div class="flex-1">
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div
+                    class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
                     <div class="p-6">
-                        <form id="businessProfileForm" x-data="businessProfile" @submit.prevent="submitForm" method="POST" enctype="multipart/form-data" class="max-w-3xl space-y-6">
+                        <form id="businessProfileForm" x-data="businessProfile" @submit.prevent="submitForm"
+                            method="POST" enctype="multipart/form-data" class="max-w-3xl space-y-6">
                             @csrf
                             @if ($businessProfile)
                                 @method('PUT')
@@ -29,21 +33,26 @@
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <!-- Business Name -->
-                                <x-forms.input label="Business Name" name="name" type="text" value="{{ old('name', $businessProfile?->name) }}" required />
+                                <x-forms.input label="Business Name" name="name" type="text"
+                                    value="{{ old('name', $businessProfile?->name) }}" required />
 
                                 <!-- Contact Number -->
-                                <x-forms.input label="Contact Number" name="phone" type="text" value="{{ old('phone', $businessProfile?->phone) }}" numberOnly required />
+                                <x-forms.input label="Contact Number" name="phone" type="text"
+                                    value="{{ old('phone', $businessProfile?->phone) }}" numberOnly required />
 
                                 <!-- Business Email -->
-                                <x-forms.input label="Business Email" name="email" type="email" value="{{ old('email', $businessProfile?->email) }}" required />
+                                <x-forms.input label="Business Email" name="email" type="email"
+                                    value="{{ old('email', $businessProfile?->email) }}" required />
 
                                 <!-- Website -->
-                                <x-forms.input label="Website" name="website" type="url" value="{{ old('website', $businessProfile?->website) }}" />
+                                <x-forms.input label="Website" name="website" type="url"
+                                    value="{{ old('website', $businessProfile?->website) }}" />
 
                                 <!-- Business Logo -->
                                 <x-forms.input label="Business Logo" name="logo" type="file" />
                                 @if ($businessProfile?->logo)
-                                    <img src="{{ asset('storage/' . $businessProfile->logo) }}" alt="Current Logo" class="mt-3 max-w-[150px] rounded-md shadow-sm border border-gray-200">
+                                    <img src="{{ asset('storage/' . $businessProfile->logo) }}" alt="Current Logo"
+                                        class="mt-3 max-w-[150px] rounded-md shadow-sm border border-gray-200">
                                 @endif
 
                                 <!-- Address -->
@@ -53,20 +62,26 @@
 
                                 <!-- Social Media Links -->
                                 <div class="md:col-span-2 mt-4">
-                                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">{{ __('Social Media Links') }}</h3>
+                                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">
+                                        {{ __('Social Media Links') }}</h3>
                                 </div>
 
                                 <!-- Facebook URL -->
-                                <x-forms.input label="Facebook URL" name="facebook_url" type="url" value="{{ old('facebook_url', $businessProfile?->facebook_url) }}" />
+                                <x-forms.input label="Facebook URL" name="facebook_url" type="url"
+                                    value="{{ old('facebook_url', $businessProfile?->facebook_url) }}" />
 
                                 <!-- YouTube URL -->
-                                <x-forms.input label="YouTube URL" name="youtube_url" type="url" value="{{ old('youtube_url', $businessProfile?->youtube_url) }}" />
+                                <x-forms.input label="YouTube URL" name="youtube_url" type="url"
+                                    value="{{ old('youtube_url', $businessProfile?->youtube_url) }}" />
 
                                 <!-- Instagram URL -->
-                                <x-forms.input label="Instagram URL" name="instagram_url" type="url" value="{{ old('instagram_url', $businessProfile?->instagram_url) }}" />
+                                <x-forms.input label="Instagram URL" name="instagram_url" type="url"
+                                    value="{{ old('instagram_url', $businessProfile?->instagram_url) }}" />
 
                                 <!-- WhatsApp Number -->
-                                <x-forms.input label="WhatsApp Number" name="whatsapp_number" type="text" value="{{ old('whatsapp_number', $businessProfile?->whatsapp_number) }}" placeholder="+44 7414 549888" />
+                                <x-forms.input label="WhatsApp Number" name="whatsapp_number" type="text"
+                                    value="{{ old('whatsapp_number', $businessProfile?->whatsapp_number) }}"
+                                    placeholder="+44 7414 549888" />
                             </div>
 
                             <!-- Submit Button -->
@@ -89,7 +104,8 @@
                     const formData = new FormData(document.getElementById('businessProfileForm'));
                     const businessProfileId = '{{ $businessProfile?->id }}';
                     const url = businessProfileId ?
-                        '{{ route('business-profile.update', ['id' => '__id__']) }}'.replace('__id__', businessProfileId) :
+                        '{{ route('business-profile.update', ['id' => '__id__']) }}'.replace('__id__',
+                            businessProfileId) :
                         '{{ route('business-profile.store') }}';
                     submitFormData(url, formData);
                 },

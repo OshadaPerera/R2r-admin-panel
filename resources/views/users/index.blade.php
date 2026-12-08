@@ -12,7 +12,8 @@
                 {{-- Create user modal --}}
                 <div x-data="createUserModal" class="mb-5">
                     <div class="flex items-center justify-end">
-                        <button type="button" class="btn btn-primary" @click="toggle"><i class="fa-solid fa-plus "></i>Add User</button>
+                        <button type="button" class="btn btn-primary" @click="toggle"><i class="fa-solid fa-plus "></i>Add
+                            User</button>
                     </div>
                     <template x-if="open">
                         {{-- @include('users.create', ['roles' => $roles]) --}}
@@ -45,16 +46,21 @@
                                         {{-- Edit user modal --}}
                                         <div x-data="editUserModal">
                                             <div class="flex items-center justify-end">
-                                                <button type="button" class="text-success" x-tooltip="Edit User" @click="toggle"><i class="fa-solid fa-pencil fa-lg"></i></button>
+                                                <button type="button" class="text-success" x-tooltip="Edit User"
+                                                    @click="toggle"><i class="fa-solid fa-pencil fa-lg"></i></button>
                                             </div>
                                             <template x-if="open">
-                                                @include('users.edit', ['user' => $user, 'roles' => $roles])
+                                                @include('users.edit', [
+                                                    'user' => $user,
+                                                    'roles' => $roles,
+                                                ])
                                             </template>
                                         </div>
                                     @endcan
                                     @can('delete users')
                                         <div x-data="deleteUserHandler">
-                                            <button type="button" class="text-danger" x-tooltip="Delete User" @click="deleteUser('{{ route('users.destroy', ['user' => $user->id]) }}')">
+                                            <button type="button" class="text-danger" x-tooltip="Delete User"
+                                                @click="deleteUser('{{ route('users.destroy', ['user' => $user->id]) }}')">
                                                 <i class="fa-solid fa-trash-can fa-lg"></i>
                                             </button>
                                         </div>

@@ -27,12 +27,14 @@ Tests run on in-memory SQLite (`phpunit.xml`). CI (`.github/workflows`) runs on 
 ## Architecture
 
 **Two route surfaces sharing models/services:**
+
 - `routes/web.php` → `app/Http/Controllers/*` — authenticated admin CRUD. Every route is guarded by `->middleware('can:<permission>')`.
 - `routes/api.php` → `app/Http/Controllers/API/*` — public, unauthenticated, mostly `index`/`show` only (reviews also accept `store` from the public site). CORS is prepended to the api group in `bootstrap/app.php`.
 
 **Modules (one install per website):** `config/custom/modules.php` switches content modules on/off per install (`MODULE_VIDEOS=false` etc.). Module keys equal the route prefix and `Str::slug()` of the permission group name. A disabled module's routes (web + api) are not registered, its permission group is removed from `config('custom.permissions')` at boot, and `Gate::before` denies its permissions even for Super Admin, so `@can`-guarded menus/dashboard hide it. Use `module_enabled()` (`app/Helpers/helpers.php`). After toggling, re-run `PermissionSeeder` and `route:cache` if cached.
 
 **Permissions (spatie/laravel-permission):**
+
 - Permission names live in `config/custom/permissions.php` (grouped by section, read as `config('custom.permissions')`). `PermissionSeeder` syncs the DB to this list and **deletes** permissions no longer in it.
 - Adding a feature = add its permissions to that config, guard routes with `can:` middleware, re-run `PermissionSeeder`.
 - spatie's own gate hook is disabled (`register_permission_check_method => false`); `AppServiceProvider`'s `Gate::before` does the module deny, then Super Admin = allow, then `checkPermissionTo()`. `RoleController` refuses to edit/delete the Super Admin role.
@@ -42,6 +44,7 @@ Tests run on in-memory SQLite (`phpunit.xml`). CI (`.github/workflows`) runs on 
 **Image handling:** all uploads go through `MediaService::processAndSave()`, which converts to WebP (Intervention Image) and writes to the `public` disk. Services own file cleanup on update/delete — reuse them rather than touching `Storage` from controllers. Requires `php artisan storage:link` (`/run-storage-link` and `/clear-cache` exist too: Super Admin only, blocked in production).
 
 **Conventions:**
+
 - AJAX/JSON responses from admin controllers use the `Response::jsonResponse($success, $message, $data, $status)` macro registered in `AppServiceProvider` (shape: `{success, message, data}`).
 - `$businessProfile` is added to every view by a view composer in `AppServiceProvider` (not in `boot()` directly, so artisan works without a DB).
 - Activate/deactivate is a common pattern (status field + `PATCH /{id}/activate|deactivate` routes) across reviews, gallery, what-we-do, slider and videos.

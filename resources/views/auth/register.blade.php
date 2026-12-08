@@ -1,5 +1,6 @@
 <x-layouts.auth>
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div
+        class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 overflow-hidden">
         <div class="p-6">
             @if ($businessProfile && $businessProfile->logo)
                 <div class="flex justify-center mb-6">
@@ -14,7 +15,8 @@
                 @csrf
                 <!-- Full Name Input -->
                 <div>
-                    <x-forms.input label="Full Name" name="name" type="text" placeholder="{{ __('Full Name') }}" autofocus />
+                    <x-forms.input label="Full Name" name="name" type="text" placeholder="{{ __('Full Name') }}"
+                        autofocus />
                 </div>
 
                 <!-- Email Input -->
@@ -29,7 +31,8 @@
 
                 <!-- Confirm Password Input -->
                 <div>
-                    <x-forms.input label="Confirm Password" name="password_confirmation" type="password" placeholder="••••••••" />
+                    <x-forms.input label="Confirm Password" name="password_confirmation" type="password"
+                        placeholder="••••••••" />
                 </div>
 
                 <!-- Register Button -->

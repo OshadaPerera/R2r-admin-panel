@@ -24,8 +24,10 @@
                         <label for="url" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                             Video URL <span class="text-danger">*</span>
                         </label>
-                        <input type="url" id="url" name="url" x-model="formData.url" class="form-input" placeholder="https://www.youtube.com/embed/..." required>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Enter the embed URL of the video (YouTube, Vimeo, etc.)</p>
+                        <input type="url" id="url" name="url" x-model="formData.url" class="form-input"
+                            placeholder="https://www.youtube.com/embed/..." required>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Enter the embed URL of the video
+                            (YouTube, Vimeo, etc.)</p>
                         <template x-if="errors.url">
                             <p class="text-danger text-xs mt-1" x-text="errors.url[0]"></p>
                         </template>
@@ -36,7 +38,8 @@
                         <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                             Video Title
                         </label>
-                        <input type="text" id="title" name="title" x-model="formData.title" class="form-input" placeholder="Enter video title (optional)">
+                        <input type="text" id="title" name="title" x-model="formData.title" class="form-input"
+                            placeholder="Enter video title (optional)">
                         <template x-if="errors.title">
                             <p class="text-danger text-xs mt-1" x-text="errors.title[0]"></p>
                         </template>
@@ -62,11 +65,8 @@
                             Video Preview
                         </label>
                         <div class="aspect-video bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
-                            <iframe 
-                                :src="formData.url" 
-                                class="w-full h-full"
-                                frameborder="0" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            <iframe :src="formData.url" class="w-full h-full" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen>
                             </iframe>
                         </div>
@@ -74,7 +74,8 @@
                 </div>
 
                 {{-- Action Buttons --}}
-                <div class="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <div
+                    class="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
                     <a href="{{ route('videos.index') }}" class="btn btn-outline-danger">
                         <i class="fa-solid fa-times mr-2"></i>
                         Cancel

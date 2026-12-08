@@ -11,7 +11,7 @@
                 </svg>
             </button>
             <div class="flex items-center ml-4">
-                @if($businessProfile && $businessProfile->logo)
+                @if ($businessProfile && $businessProfile->logo)
                     <img src="{{ Storage::url($businessProfile->logo) }}" alt="Logo" class="h-8 w-auto mr-3">
                 @endif
                 <div class="font-semibold text-xl text-blue-600 dark:text-blue-400">

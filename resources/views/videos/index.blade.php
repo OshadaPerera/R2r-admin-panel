@@ -13,7 +13,8 @@
                 <div class="flex items-center gap-3">
                     {{-- Status Filter --}}
                     <div class="flex items-center gap-2">
-                        <label for="status-filter" class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Filter:</label>
+                        <label for="status-filter"
+                            class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Filter:</label>
                         <select id="status-filter" x-model="status" @change="filterVideos" class="form-select w-40">
                             <option value="all">All Videos</option>
                             <option value="active">Active</option>
@@ -48,11 +49,15 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach ($videos as $video)
-                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden transition-all duration-200 hover:shadow-lg border border-gray-200 dark:border-gray-700">
+                        <div
+                            class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden transition-all duration-200 hover:shadow-lg border border-gray-200 dark:border-gray-700">
                             {{-- Video Player --}}
                             <div class="relative w-full aspect-video bg-gray-100 dark:bg-gray-700">
                                 @if ($video->url)
-                                    <iframe width="560" height="315" src="{{ $video->url }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                    <iframe width="560" height="315" src="{{ $video->url }}"
+                                        title="YouTube video player" frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                                 @else
                                     <div class="w-full h-full flex items-center justify-center">
                                         <i class="fa-solid fa-video text-gray-300 dark:text-gray-600 text-5xl"></i>
@@ -62,12 +67,14 @@
                                 {{-- Status Badge --}}
                                 <div class="absolute top-2 right-2 z-10">
                                     @if ($video->status === 'active')
-                                        <span class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success text-white font-medium shadow-sm">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success text-white font-medium shadow-sm">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
                                             Active
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-500 text-white font-medium shadow-sm">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-500 text-white font-medium shadow-sm">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
                                             Inactive
                                         </span>
@@ -88,7 +95,8 @@
                                 {{-- Action Buttons --}}
                                 <div class="flex items-center gap-2 pt-4 border-t border-gray-200 dark:border-gray-700">
                                     @can('edit videos')
-                                        <a href="{{ route('videos.edit', $video) }}" class="flex-1 btn btn-outline-primary btn-sm">
+                                        <a href="{{ route('videos.edit', $video) }}"
+                                            class="flex-1 btn btn-outline-primary btn-sm">
                                             <i class="fa-solid fa-pen mr-1"></i>
                                             Edit
                                         </a>
@@ -96,20 +104,25 @@
 
                                     @if ($video->status === 'active')
                                         @can('deactivate videos')
-                                            <button type="button" class="btn btn-outline-warning btn-sm" x-tooltip.raw="Deactivate" @click="deactivate('{{ route('videos.deactivate', $video->id) }}')">
+                                            <button type="button" class="btn btn-outline-warning btn-sm"
+                                                x-tooltip.raw="Deactivate"
+                                                @click="deactivate('{{ route('videos.deactivate', $video->id) }}')">
                                                 <i class="fa-solid fa-toggle-on"></i>
                                             </button>
                                         @endcan
                                     @else
                                         @can('activate videos')
-                                            <button type="button" class="btn btn-outline-success btn-sm" x-tooltip.raw="Activate" @click="activate('{{ route('videos.activate', $video->id) }}')">
+                                            <button type="button" class="btn btn-outline-success btn-sm"
+                                                x-tooltip.raw="Activate"
+                                                @click="activate('{{ route('videos.activate', $video->id) }}')">
                                                 <i class="fa-solid fa-toggle-off"></i>
                                             </button>
                                         @endcan
                                     @endif
 
                                     @can('delete videos')
-                                        <button type="button" class="btn btn-outline-danger btn-sm" x-tooltip.raw="Delete" @click="destroy('{{ route('videos.destroy', $video->id) }}')">
+                                        <button type="button" class="btn btn-outline-danger btn-sm" x-tooltip.raw="Delete"
+                                            @click="destroy('{{ route('videos.destroy', $video->id) }}')">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     @endcan

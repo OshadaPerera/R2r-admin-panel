@@ -37,13 +37,15 @@
                             <td>
                                 <div class="flex gap-4">
                                     @can('edit role')
-                                        <a href="{{ route('roles.edit', $role) }}" class="text-success" x-tooltip="Edit Role">
+                                        <a href="{{ route('roles.edit', $role) }}" class="text-success"
+                                            x-tooltip="Edit Role">
                                             <i class="fa-solid fa-pencil fa-lg"></i>
                                         </a>
                                     @endcan
                                     @can('delete role')
                                         <div x-data="deleteRoleHandler">
-                                            <button type="button" class="text-danger" x-tooltip="Delete Role" @click="deleteRole('{{ route('roles.destroy', ['role' => $role->id]) }}')">
+                                            <button type="button" class="text-danger" x-tooltip="Delete Role"
+                                                @click="deleteRole('{{ route('roles.destroy', ['role' => $role->id]) }}')">
                                                 <i class="fa-solid fa-trash-can fa-lg"></i>
                                             </button>
                                         </div>

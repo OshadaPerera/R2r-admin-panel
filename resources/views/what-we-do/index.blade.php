@@ -13,7 +13,8 @@
                 <div class="flex items-center gap-3">
                     {{-- Status Filter --}}
                     <div class="flex items-center gap-2">
-                        <label for="status-filter" class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Filter:</label>
+                        <label for="status-filter"
+                            class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Filter:</label>
                         <select id="status-filter" x-model="status" @change="filterAlbums" class="form-select w-40">
                             <option value="all">All Albums</option>
                             <option value="active">Active</option>
@@ -48,11 +49,13 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     @foreach ($albums as $album)
-                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden transition-all duration-200 hover:shadow-lg border border-gray-200 dark:border-gray-700">
+                        <div
+                            class="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden transition-all duration-200 hover:shadow-lg border border-gray-200 dark:border-gray-700">
                             {{-- Cover Image --}}
                             <div class="relative bg-gray-100 dark:bg-gray-700 w-full h-48">
                                 @if ($album->cover_image)
-                                    <img src="{{ asset('storage/' . $album->cover_image) }}" alt="{{ $album->title }}" class="w-full h-full object-contain" style="height: 12rem;">
+                                    <img src="{{ asset('storage/' . $album->cover_image) }}" alt="{{ $album->title }}"
+                                        class="w-full h-full object-contain" style="height: 12rem;">
                                 @else
                                     <div class="w-full flex items-center justify-center" style="height: 12rem;">
                                         <i class="fa-solid fa-image text-gray-300 dark:text-gray-600 text-5xl"></i>
@@ -62,12 +65,14 @@
                                 {{-- Status Badge --}}
                                 <div class="absolute top-2 right-2 z-10">
                                     @if ($album->status === 'active')
-                                        <span class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success text-white font-medium shadow-sm">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success text-white font-medium shadow-sm">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
                                             Active
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-500 text-white font-medium shadow-sm">
+                                        <span
+                                            class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-500 text-white font-medium shadow-sm">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
                                             Inactive
                                         </span>
@@ -76,9 +81,11 @@
 
                                 {{-- Image Count Badge --}}
                                 <div class="absolute bottom-2 left-2 z-10">
-                                    <span class="inline-flex items-center px-3 py-1.5 text-xs rounded-full bg-black/70 text-white font-medium backdrop-blur-sm">
+                                    <span
+                                        class="inline-flex items-center px-3 py-1.5 text-xs rounded-full bg-black/70 text-white font-medium backdrop-blur-sm">
                                         <i class="fa-solid fa-images text-xs mr-1.5"></i>
-                                        {{ $album->images->count() }} {{ Str::plural('image', $album->images->count()) }}
+                                        {{ $album->images->count() }}
+                                        {{ Str::plural('image', $album->images->count()) }}
                                     </span>
                                 </div>
                             </div>
@@ -98,34 +105,41 @@
                                 {{-- Action Buttons --}}
                                 <div class="flex items-center gap-2 pt-4 border-t border-gray-200 dark:border-gray-700">
                                     @can('view what we do')
-                                        <a href="{{ route('what-we-do.show', $album) }}" class="flex-1 btn btn-outline-primary btn-sm">
+                                        <a href="{{ route('what-we-do.show', $album) }}"
+                                            class="flex-1 btn btn-outline-primary btn-sm">
                                             <i class="fa-solid fa-eye mr-1"></i>
                                             View
                                         </a>
                                     @endcan
 
                                     @can('edit what we do')
-                                        <a href="{{ route('what-we-do.edit', $album) }}" class="btn btn-outline-info btn-sm" x-tooltip.raw="Edit Album">
+                                        <a href="{{ route('what-we-do.edit', $album) }}" class="btn btn-outline-info btn-sm"
+                                            x-tooltip.raw="Edit Album">
                                             <i class="fa-solid fa-pen"></i>
                                         </a>
                                     @endcan
 
                                     @if ($album->status === 'active')
                                         @can('deactivate what we do')
-                                            <button type="button" class="btn btn-outline-warning btn-sm" x-tooltip.raw="Deactivate" @click="deactivate('{{ route('what-we-do.deactivate', $album->id) }}')">
+                                            <button type="button" class="btn btn-outline-warning btn-sm"
+                                                x-tooltip.raw="Deactivate"
+                                                @click="deactivate('{{ route('what-we-do.deactivate', $album->id) }}')">
                                                 <i class="fa-solid fa-toggle-on"></i>
                                             </button>
                                         @endcan
                                     @else
                                         @can('activate what we do')
-                                            <button type="button" class="btn btn-outline-success btn-sm" x-tooltip.raw="Activate" @click="activate('{{ route('what-we-do.activate', $album->id) }}')">
+                                            <button type="button" class="btn btn-outline-success btn-sm"
+                                                x-tooltip.raw="Activate"
+                                                @click="activate('{{ route('what-we-do.activate', $album->id) }}')">
                                                 <i class="fa-solid fa-toggle-off"></i>
                                             </button>
                                         @endcan
                                     @endif
 
                                     @can('delete what we do')
-                                        <button type="button" class="btn btn-outline-danger btn-sm" x-tooltip.raw="Delete" @click="destroy('{{ route('what-we-do.destroy', $album->id) }}')">
+                                        <button type="button" class="btn btn-outline-danger btn-sm" x-tooltip.raw="Delete"
+                                            @click="destroy('{{ route('what-we-do.destroy', $album->id) }}')">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
                                     @endcan
