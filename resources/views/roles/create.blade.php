@@ -2,16 +2,16 @@
     <div>
         <ul class="flex space-x-2 rtl:space-x-reverse">
             <li>
-                <a href="{{ route('roles.index') }}" class="text-primary hover:underline">Role Management</a>
+                <a href="{{ route('roles.index') }}" class="text-primary hover:underline">{{ __('Role Management') }}</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
-                <span>Create Role</span>
+                <span>{{ __('Create Role') }}</span>
             </li>
         </ul>
 
         <div class="panel mt-6">
             <div class="flex items-center justify-between mb-5">
-                <h5 class="text-lg font-semibold dark:text-white-light">Create New Role</h5>
+                <h5 class="text-lg font-semibold dark:text-white-light">{{ __('Create New Role') }}</h5>
                 <a href="{{ route('roles.index') }}" class="btn btn-outline-danger">
                     <i class="fa-solid fa-arrow-left mr-2"></i> Back
                 </a>
@@ -23,16 +23,17 @@
                 <div class="space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label for="role_name" class="font-semibold">Role Name<span
+                            <label for="role_name" class="font-semibold">{{ __('Role Name') }}<span
                                     class="text-danger">*</span></label>
-                            <input id="role_name" type="text" name="name" placeholder="Enter role name"
-                                class="form-input" value="{{ old('name') }}" />
+                            <input id="role_name" type="text" name="name"
+                                placeholder="{{ __('Enter role name') }}" class="form-input"
+                                value="{{ old('name') }}" />
                             <span class="text-danger error-message name_err"></span>
                         </div>
                     </div>
 
                     <div class="border-t border-gray-200 dark:border-gray-700 pt-5">
-                        <label class="font-semibold text-lg mb-4 block">Assign Permissions<span
+                        <label class="font-semibold text-lg mb-4 block">{{ __('Assign Permissions') }}<span
                                 class="text-danger">*</span></label>
                         <span class="text-danger error-message permissions_err block mb-3"></span>
 
@@ -51,7 +52,7 @@
                                             <input type="checkbox" class="form-checkbox text-primary group-select-all"
                                                 data-group="{{ Str::slug($group) }}"
                                                 @change="toggleGroup('{{ Str::slug($group) }}')" />
-                                            <span class="ml-2 text-sm font-medium">Select All</span>
+                                            <span class="ml-2 text-sm font-medium">{{ __('Select All') }}</span>
                                         </label>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -73,7 +74,7 @@
 
                     <div
                         class="flex justify-end items-center gap-4 mt-8 pt-5 border-t border-gray-200 dark:border-gray-700">
-                        <a href="{{ route('roles.index') }}" class="btn btn-outline-danger">Cancel</a>
+                        <a href="{{ route('roles.index') }}" class="btn btn-outline-danger">{{ __('Cancel') }}</a>
                         <button type="submit" @click.prevent="submitForm" class="btn btn-primary">
                             <i class="fa-solid fa-check mr-2"></i> Create Role
                         </button>

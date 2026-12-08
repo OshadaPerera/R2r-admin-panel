@@ -2,17 +2,17 @@
     <div x-data="albumCreate">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="{{ route('gallery.index') }}" class="text-primary hover:underline">Gallery</a>
+                <a href="{{ route('gallery.index') }}" class="text-primary hover:underline">{{ __('Gallery') }}</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
-                <span>Create Album</span>
+                <span>{{ __('Create Album') }}</span>
             </li>
         </ul>
 
         <div class="panel">
             <div class="mb-6">
-                <h5 class="text-xl font-semibold dark:text-white-light">Create New Album</h5>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Add a new album to Gallery</p>
+                <h5 class="text-xl font-semibold dark:text-white-light">{{ __('Create New Album') }}</h5>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ __('Add a new album to Gallery') }}</p>
             </div>
 
             <form @submit.prevent="submit" enctype="multipart/form-data">
@@ -27,7 +27,7 @@
                     <div>
                         <label for="cover_image"
                             class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Cover Image
+                            {{ __('Cover Image') }}
                         </label>
                         <div class="relative">
                             <input type="file" id="cover_image" name="cover_image" @change="handleCoverImage"
@@ -41,7 +41,7 @@
                         <template x-if="coverImagePreview">
                             <div class="mt-3">
                                 <div class="relative inline-block">
-                                    <img :src="coverImagePreview" alt="Cover preview"
+                                    <img :src="coverImagePreview" alt="{{ __('Cover preview') }}"
                                         class="h-32 w-auto rounded-lg border border-gray-300 dark:border-gray-600">
                                     <button type="button" @click="removeCoverImage"
                                         class="absolute -top-2 -right-2 bg-danger text-white rounded-full h-6 w-6 flex items-center justify-center hover:bg-danger/80">
@@ -55,11 +55,11 @@
                     {{-- Status --}}
                     <div>
                         <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Status <span class="text-danger">*</span>
+                            {{ __('Status') }} <span class="text-danger">*</span>
                         </label>
                         <select id="status" name="status" x-model="formData.status" class="form-select" required>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
+                            <option value="active">{{ __('Active') }}</option>
+                            <option value="inactive">{{ __('Inactive') }}</option>
                         </select>
                         <template x-if="errors.status">
                             <p class="text-danger text-xs mt-1" x-text="errors.status[0]"></p>
@@ -72,11 +72,11 @@
                     class="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
                     <a href="{{ route('gallery.index') }}" class="btn btn-outline-danger">
                         <i class="fa-solid fa-times mr-2"></i>
-                        Cancel
+                        {{ __('Cancel') }}
                     </a>
                     <button type="submit" class="btn btn-primary" :disabled="submitting">
                         <i class="fa-solid fa-save mr-2"></i>
-                        <span x-text="submitting ? 'Creating...' : 'Create Album'"></span>
+                        <span x-text="submitting ? '{{ __('Creating...') }}' : '{{ __('Create Album') }}'"></span>
                     </button>
                 </div>
             </form>

@@ -43,12 +43,12 @@ class LanguageController extends Controller
     public function destroy(Language $language): JsonResponse
     {
         if ($language->is_default) {
-            return Response::jsonResponse(false, 'The default language cannot be deleted', [], 422);
+            return Response::jsonResponse(false, __('The default language cannot be deleted'), [], 422);
         }
 
         $language->delete();
 
-        return Response::jsonResponse(true, 'Language deleted successfully', ['redirect' => route('languages.index')]);
+        return Response::jsonResponse(true, __('Language deleted successfully'), ['redirect' => route('languages.index')]);
     }
 
     /** @param  array<string, string>  $extraRules */
@@ -72,10 +72,10 @@ class LanguageController extends Controller
         $data['sort_order'] ??= 0;
 
         if ($language->is_default && ! $data['is_default']) {
-            return Response::jsonResponse(false, 'Set another language as default instead', [], 422);
+            return Response::jsonResponse(false, __('Set another language as default instead'), [], 422);
         }
         if ($data['is_default'] && $data['status'] !== 'active') {
-            return Response::jsonResponse(false, 'The default language must be active', [], 422);
+            return Response::jsonResponse(false, __('The default language must be active'), [], 422);
         }
 
         DB::transaction(function () use ($language, $data) {
@@ -85,6 +85,6 @@ class LanguageController extends Controller
             $language->fill($data)->save();
         });
 
-        return Response::jsonResponse(true, 'Language saved successfully', ['redirect' => route('languages.index')]);
+        return Response::jsonResponse(true, __('Language saved successfully'), ['redirect' => route('languages.index')]);
     }
 }

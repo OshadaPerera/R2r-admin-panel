@@ -99,7 +99,7 @@ class SliderController extends Controller
                 $request->file('media_file')
             );
 
-            return Response::jsonResponse(true, 'Slide created successfully', [
+            return Response::jsonResponse(true, __('Slide created successfully'), [
                 'redirect' => route('slider.index'),
             ]);
         } catch (\Exception $e) {
@@ -196,7 +196,7 @@ class SliderController extends Controller
                 'new_type' => $request->type,
             ]);
 
-            return Response::jsonResponse(false, 'When changing media type, a new file must be uploaded.', [], 422);
+            return Response::jsonResponse(false, __('When changing media type, a new file must be uploaded.'), [], 422);
         }
 
         try {
@@ -206,7 +206,7 @@ class SliderController extends Controller
                 $request->file('media_file')
             );
 
-            return Response::jsonResponse(true, 'Slide updated successfully', [
+            return Response::jsonResponse(true, __('Slide updated successfully'), [
                 'redirect' => route('slider.index'),
             ]);
         } catch (\Exception $e) {
@@ -229,7 +229,7 @@ class SliderController extends Controller
         try {
             $this->sliderService->deleteSlide($slider);
 
-            return Response::jsonResponse(true, 'Slide deleted successfully', ['redirect' => route('slider.index')]);
+            return Response::jsonResponse(true, __('Slide deleted successfully'), ['redirect' => route('slider.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
@@ -243,7 +243,7 @@ class SliderController extends Controller
         try {
             $this->sliderService->updateStatus($slider, 'active');
 
-            return Response::jsonResponse(true, 'Slide activated successfully', ['redirect' => route('slider.index')]);
+            return Response::jsonResponse(true, __('Slide activated successfully'), ['redirect' => route('slider.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
@@ -257,7 +257,7 @@ class SliderController extends Controller
         try {
             $this->sliderService->updateStatus($slider, 'inactive');
 
-            return Response::jsonResponse(true, 'Slide deactivated successfully', ['redirect' => route('slider.index')]);
+            return Response::jsonResponse(true, __('Slide deactivated successfully'), ['redirect' => route('slider.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
@@ -280,7 +280,7 @@ class SliderController extends Controller
         try {
             $this->sliderService->reorderSlides($request->input('slides'));
 
-            return Response::jsonResponse(true, 'Slides reordered successfully');
+            return Response::jsonResponse(true, __('Slides reordered successfully'));
         } catch (\Exception $e) {
             Log::error('Failed to reorder slider slides', [
                 'error' => $e->getMessage(),

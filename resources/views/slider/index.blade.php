@@ -2,30 +2,30 @@
     <div x-data="slideList">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="javascript:;" class="text-primary hover:underline font-semibold">Slider</a>
+                <a href="javascript:;" class="text-primary hover:underline font-semibold">{{ __('Slider') }}</a>
             </li>
         </ul>
 
         <div class="panel">
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <h5 class="text-xl font-semibold dark:text-white-light">Slider Slides</h5>
+                <h5 class="text-xl font-semibold dark:text-white-light">{{ __('Slider Slides') }}</h5>
 
                 <div class="flex items-center gap-3">
                     {{-- Status Filter --}}
                     <div class="flex items-center gap-2">
                         <label for="status-filter"
-                            class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Filter:</label>
+                            class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">{{ __('Filter:') }}</label>
                         <select id="status-filter" x-model="status" @change="filterSlides" class="form-select w-40">
-                            <option value="all">All Slides</option>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
+                            <option value="all">{{ __('All Slides') }}</option>
+                            <option value="active">{{ __('Active') }}</option>
+                            <option value="inactive">{{ __('Inactive') }}</option>
                         </select>
                     </div>
 
                     @can('create slider')
                         <a href="{{ route('slider.create') }}" class="btn btn-primary">
                             <i class="fa-solid fa-plus mr-2"></i>
-                            Add Slide
+                            {{ __('Add Slide') }}
                         </a>
                     @endcan
                 </div>
@@ -37,12 +37,13 @@
                     <div class="mb-4">
                         <i class="fa-solid fa-images text-gray-300 dark:text-gray-600 text-6xl"></i>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No Slides Found</h3>
+                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">{{ __('No Slides Found') }}
+                    </h3>
                     <p class="text-sm text-gray-500 dark:text-gray-400">
                         @if ($status !== 'all')
                             No {{ $status }} slides available. Try changing the filter.
                         @else
-                            Start by creating your first slide.
+                            {{ __('Start by creating your first slide.') }}
                         @endif
                     </p>
                 </div>
@@ -83,13 +84,13 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success text-white font-medium shadow-sm">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Active
+                                            {{ __('Active') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-500 text-white font-medium shadow-sm">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Inactive
+                                            {{ __('Inactive') }}
                                         </span>
                                     @endif
                                 </div>
@@ -100,13 +101,13 @@
                                         <span
                                             class="inline-flex items-center px-3 py-1.5 text-xs rounded-full bg-blue-500/80 text-white font-medium backdrop-blur-sm">
                                             <i class="fa-solid fa-mobile-screen text-xs mr-1.5"></i>
-                                            Small Screen
+                                            {{ __('Small Screen') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-3 py-1.5 text-xs rounded-full bg-purple-500/80 text-white font-medium backdrop-blur-sm">
                                             <i class="fa-solid fa-desktop text-xs mr-1.5"></i>
-                                            Large Screen
+                                            {{ __('Large Screen') }}
                                         </span>
                                     @endif
                                 </div>
@@ -117,13 +118,13 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-primary/80 text-white font-medium backdrop-blur-sm">
                                             <i class="fa-solid fa-image text-[10px] mr-1"></i>
-                                            Image
+                                            {{ __('Image') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-warning/80 text-white font-medium backdrop-blur-sm">
                                             <i class="fa-solid fa-video text-[10px] mr-1"></i>
-                                            Video
+                                            {{ __('Video') }}
                                         </span>
                                     @endif
                                 </div>
@@ -152,13 +153,13 @@
                                         <a href="{{ route('slider.show', $slide) }}"
                                             class="flex-1 btn btn-outline-primary btn-sm">
                                             <i class="fa-solid fa-eye mr-1"></i>
-                                            View
+                                            {{ __('View') }}
                                         </a>
                                     @endcan
 
                                     @can('edit slider')
                                         <a href="{{ route('slider.edit', $slide) }}" class="btn btn-outline-info btn-sm"
-                                            x-tooltip.raw="Edit Slide">
+                                            x-tooltip.raw="{{ __('Edit Slide') }}">
                                             <i class="fa-solid fa-pen"></i>
                                         </a>
                                     @endcan
@@ -166,7 +167,7 @@
                                     @if ($slide->status === 'active')
                                         @can('deactivate slider')
                                             <button type="button" class="btn btn-outline-warning btn-sm"
-                                                x-tooltip.raw="Deactivate"
+                                                x-tooltip.raw="{{ __('Deactivate') }}"
                                                 @click="deactivate('{{ route('slider.deactivate', $slide->id) }}')">
                                                 <i class="fa-solid fa-toggle-on"></i>
                                             </button>
@@ -174,7 +175,7 @@
                                     @else
                                         @can('activate slider')
                                             <button type="button" class="btn btn-outline-success btn-sm"
-                                                x-tooltip.raw="Activate"
+                                                x-tooltip.raw="{{ __('Activate') }}"
                                                 @click="activate('{{ route('slider.activate', $slide->id) }}')">
                                                 <i class="fa-solid fa-toggle-off"></i>
                                             </button>
@@ -182,7 +183,8 @@
                                     @endif
 
                                     @can('delete slider')
-                                        <button type="button" class="btn btn-outline-danger btn-sm" x-tooltip.raw="Delete"
+                                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                            x-tooltip.raw="{{ __('Delete') }}"
                                             @click="destroy('{{ route('slider.destroy', $slide->id) }}')">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
@@ -207,13 +209,13 @@
 
                 destroy(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This slide will be deleted permanently!",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This slide will be deleted permanently!')),
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
+                        confirmButtonText: @json(__('Yes, delete it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();
@@ -226,13 +228,13 @@
 
                 activate(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This slide will be activated.",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This slide will be activated.')),
                         icon: 'question',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, activate it!'
+                        confirmButtonText: @json(__('Yes, activate it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();
@@ -245,13 +247,13 @@
 
                 deactivate(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This slide will be deactivated.",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This slide will be deactivated.')),
                         icon: 'question',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, deactivate it!'
+                        confirmButtonText: @json(__('Yes, deactivate it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();

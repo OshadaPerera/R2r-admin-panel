@@ -4,7 +4,7 @@
         <div class="p-6">
             @if ($businessProfile && $businessProfile->logo)
                 <div class="flex justify-center mb-6">
-                    <img src="{{ Storage::url($businessProfile->logo) }}" alt="Logo" class="h-16 w-auto">
+                    <img src="{{ Storage::url($businessProfile->logo) }}" alt="{{ __('Logo') }}" class="h-16 w-auto">
                 </div>
             @endif
             <div class="mb-3">
@@ -42,7 +42,7 @@
             <!-- Login Link -->
             {{-- <div class="text-center mt-6">
                 <p class="text-sm text-gray-600 dark:text-gray-400">
-                    Already have an account?
+                    {{ __('Already have an account?') }}
                     <a href="{{ route('login') }}"
                         class="text-blue-600 dark:text-blue-400 hover:underline font-medium">{{ __('Sign in') }}</a>
                 </p>

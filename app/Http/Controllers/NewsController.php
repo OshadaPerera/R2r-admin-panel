@@ -55,21 +55,21 @@ class NewsController extends Controller
         }
         $news->delete();
 
-        return Response::jsonResponse(true, 'News deleted successfully', ['redirect' => route('news.index')]);
+        return Response::jsonResponse(true, __('News deleted successfully'), ['redirect' => route('news.index')]);
     }
 
     public function activate(News $news): JsonResponse
     {
         $news->update(['status' => 'active']);
 
-        return Response::jsonResponse(true, 'News activated successfully', ['redirect' => route('news.index')]);
+        return Response::jsonResponse(true, __('News activated successfully'), ['redirect' => route('news.index')]);
     }
 
     public function deactivate(News $news): JsonResponse
     {
         $news->update(['status' => 'inactive']);
 
-        return Response::jsonResponse(true, 'News deactivated successfully', ['redirect' => route('news.index')]);
+        return Response::jsonResponse(true, __('News deactivated successfully'), ['redirect' => route('news.index')]);
     }
 
     private function save(Request $request, News $news): JsonResponse
@@ -106,6 +106,6 @@ class NewsController extends Controller
             $this->mediaService->delete($oldImage);
         }
 
-        return Response::jsonResponse(true, 'News saved successfully', ['redirect' => route('news.index')]);
+        return Response::jsonResponse(true, __('News saved successfully'), ['redirect' => route('news.index')]);
     }
 }

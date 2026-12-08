@@ -2,17 +2,18 @@
     <div x-data="slideCreate">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="{{ route('slider.index') }}" class="text-primary hover:underline">Slider</a>
+                <a href="{{ route('slider.index') }}" class="text-primary hover:underline">{{ __('Slider') }}</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
-                <span>Create Slide</span>
+                <span>{{ __('Create Slide') }}</span>
             </li>
         </ul>
 
         <div class="panel">
             <div class="mb-6">
-                <h5 class="text-xl font-semibold dark:text-white-light">Create New Slide</h5>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Add a new slide to the homepage slider</p>
+                <h5 class="text-xl font-semibold dark:text-white-light">{{ __('Create New Slide') }}</h5>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                    {{ __('Add a new slide to the homepage slider') }}</p>
             </div>
 
             <form @submit.prevent="submit" enctype="multipart/form-data">
@@ -22,18 +23,18 @@
                     {{-- Media Type --}}
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Media Type <span class="text-danger">*</span>
+                            {{ __('Media Type') }} <span class="text-danger">*</span>
                         </label>
                         <div class="flex items-center gap-4">
                             <label class="flex items-center">
                                 <input type="radio" name="type" value="image" x-model="formData.type"
                                     @change="handleTypeChange" class="form-radio" required>
-                                <span class="ml-2 text-gray-700 dark:text-gray-300">Image</span>
+                                <span class="ml-2 text-gray-700 dark:text-gray-300">{{ __('Image') }}</span>
                             </label>
                             <label class="flex items-center">
                                 <input type="radio" name="type" value="video" x-model="formData.type"
                                     @change="handleTypeChange" class="form-radio" required>
-                                <span class="ml-2 text-gray-700 dark:text-gray-300">Video</span>
+                                <span class="ml-2 text-gray-700 dark:text-gray-300">{{ __('Video') }}</span>
                             </label>
                         </div>
                         <template x-if="errors.type">
@@ -44,11 +45,13 @@
                     {{-- Media File --}}
                     <div>
                         <label for="media_file" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            <span x-text="formData.type === 'image' ? 'Image File' : 'Video File'"></span> <span
-                                class="text-danger">*</span>
+                            <span
+                                x-text="formData.type === 'image' ? '{{ __('Image File') }}' : '{{ __('Video File') }}'"></span>
+                            <span class="text-danger">*</span>
                         </label>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">
-                            Maximum file size: <span x-text="formData.type === 'image' ? '10MB' : '25MB'"></span>
+                            {{ __('Maximum file size:') }} <span
+                                x-text="formData.type === 'image' ? '10MB' : '25MB'"></span>
                             <template x-if="formData.type === 'image'">
                                 <span class="text-green-600 ml-2">(Images will be compressed)</span>
                             </template>
@@ -76,7 +79,7 @@
                             <div class="mt-3">
                                 <div class="relative inline-block">
                                     <template x-if="formData.type === 'image'">
-                                        <img :src="mediaPreview" alt="Media preview"
+                                        <img :src="mediaPreview" alt="{{ __('Media preview') }}"
                                             class="h-32 w-auto rounded-lg border border-gray-300 dark:border-gray-600">
                                     </template>
                                     <template x-if="formData.type === 'video'">
@@ -98,7 +101,7 @@
                     {{-- Screen Size --}}
                     <div>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Screen Size <span class="text-danger">*</span>
+                            {{ __('Screen Size') }} <span class="text-danger">*</span>
                         </label>
                         <div class="space-y-2">
                             <label
@@ -132,11 +135,11 @@
                     {{-- Status --}}
                     <div>
                         <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Status <span class="text-danger">*</span>
+                            {{ __('Status') }} <span class="text-danger">*</span>
                         </label>
                         <select id="status" name="status" x-model="formData.status" class="form-select" required>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
+                            <option value="active">{{ __('Active') }}</option>
+                            <option value="inactive">{{ __('Inactive') }}</option>
                         </select>
                         <template x-if="errors.status">
                             <p class="text-danger text-xs mt-1" x-text="errors.status[0]"></p>
@@ -149,11 +152,11 @@
                     class="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
                     <a href="{{ route('slider.index') }}" class="btn btn-outline-danger">
                         <i class="fa-solid fa-times mr-2"></i>
-                        Cancel
+                        {{ __('Cancel') }}
                     </a>
                     <button type="submit" class="btn btn-primary" :disabled="submitting">
                         <i class="fa-solid fa-save mr-2"></i>
-                        <span x-text="submitting ? 'Creating...' : 'Create Slide'"></span>
+                        <span x-text="submitting ? '{{ __('Creating...') }}' : '{{ __('Create Slide') }}'"></span>
                     </button>
                 </div>
             </form>

@@ -50,7 +50,8 @@
                                 <!-- Business Logo -->
                                 <x-forms.input label="Business Logo" name="logo" type="file" />
                                 @if ($businessProfile?->logo)
-                                    <img src="{{ asset('storage/' . $businessProfile->logo) }}" alt="Current Logo"
+                                    <img src="{{ asset('storage/' . $businessProfile->logo) }}"
+                                        alt="{{ __('Current Logo') }}"
                                         class="mt-3 max-w-[150px] rounded-md shadow-sm border border-gray-200">
                                 @endif
 

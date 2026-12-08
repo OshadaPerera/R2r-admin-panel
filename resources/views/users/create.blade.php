@@ -4,7 +4,7 @@
             <div x-show="open" x-transition x-transition.duration.300
                 class="panel border-0 p-0 rounded-lg overflow-hidden my-auto w-full max-w-lg">
                 <div class="flex bg-[#fbfbfb] dark:bg-[#121c2c] items-center justify-between px-5 py-3">
-                    <div class="font-bold text-lg">Add User</div>
+                    <div class="font-bold text-lg">{{ __('Add User') }}</div>
                     <button type="button" class="text-white-dark hover:text-dark" @click="toggle">
                         <i class="fas fa-times text-lg"></i>
                     </button>
@@ -13,24 +13,24 @@
                     <form action="{{ route('users.store') }}" method="POST" id="createUserForm" class="space-y-5">
                         @csrf
                         <div>
-                            <label for="username">Username<span class="text-danger">*</span></label>
-                            <input id="username" type="text" name="name" placeholder="Enter username"
+                            <label for="username">{{ __('Username') }}<span class="text-danger">*</span></label>
+                            <input id="username" type="text" name="name" placeholder="{{ __('Enter username') }}"
                                 class="form-input" />
                             <span class="text-danger error-message username_err"></span>
                         </div>
                         <div>
-                            <label for="email">Email<span class="text-danger">*</span></label>
-                            <input id="email" type="text" name="email" placeholder="Enter email"
+                            <label for="email">{{ __('Email') }}<span class="text-danger">*</span></label>
+                            <input id="email" type="text" name="email" placeholder="{{ __('Enter email') }}"
                                 class="form-input" />
                             <span class="text-danger error-message email_err"></span>
                         </div>
                         <div x-data="passwordHandler">
                             <div>
-                                <label for="password">Password<span class="text-danger">*</span></label>
+                                <label for="password">{{ __('Password') }}<span class="text-danger">*</span></label>
                                 <div class="relative">
                                     <input id="password" :type="showPassword ? 'text' : 'password'" name="password"
-                                        x-model="password" @input="validatePassword" placeholder="Enter password"
-                                        class="form-input pr-10" />
+                                        x-model="password" @input="validatePassword"
+                                        placeholder="{{ __('Enter password') }}" class="form-input pr-10" />
                                     <button type="button"
                                         class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500"
                                         @click="togglePassword('password')">
@@ -39,7 +39,7 @@
                                 </div>
                                 <span class="text-danger error-message password_err"></span>
                                 <div class="text-xs text-gray-500 mt-1">
-                                    Password must be at least 8 characters long and contain:
+                                    {{ __('Password must be at least 8 characters long and contain:') }}
                                     <ul class="list-disc mx-4">
                                         <li :class="validations.length ? 'text-green-500' : 'text-red-500'">Minimum 8
                                             characters</li>
@@ -55,12 +55,12 @@
                                 </div>
                             </div>
                             <div>
-                                <label for="password_confirmation">Confirm Password<span
+                                <label for="password_confirmation">{{ __('Confirm Password') }}<span
                                         class="text-danger">*</span></label>
                                 <div class="relative">
                                     <input id="password_confirmation" :type="showConfirmPassword ? 'text' : 'password'"
                                         name="password_confirmation" x-model="passwordConfirm" @input="validatePassword"
-                                        placeholder="Confirm password" class="form-input pr-10" />
+                                        placeholder="{{ __('Confirm password') }}" class="form-input pr-10" />
                                     <button type="button"
                                         class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500"
                                         @click="togglePassword('confirm')">
@@ -69,11 +69,11 @@
                                 </div>
                                 <span class="text-danger error-message password_confirmation_err"
                                     x-show="passwordConfirm && !validations.match"
-                                    x-text="'Passwords do not match'"></span>
+                                    x-text="'{{ __('Passwords do not match') }}'"></span>
                             </div>
                         </div>
                         <div>
-                            <label for="role">User Role<span class="text-danger">*</span></label>
+                            <label for="role">{{ __('User Role') }}<span class="text-danger">*</span></label>
                             <select id="role" name="role" class="form-input">
                                 @foreach ($roles as $role)
                                     <option value="{{ $role->name }}" {{ $loop->first ? 'selected' : '' }}>
@@ -83,9 +83,10 @@
                             </select>
                         </div>
                         <div class="flex justify-end items-center mt-8">
-                            <button type="button" class="btn btn-outline-danger" @click="toggle">Cancel</button>
+                            <button type="button" class="btn btn-outline-danger"
+                                @click="toggle">{{ __('Cancel') }}</button>
                             <button type="button" class="btn btn-primary ltr:ml-4 rtl:mr-4"
-                                @click.prevent="submitForm">Add User</button>
+                                @click.prevent="submitForm">{{ __('Add User') }}</button>
                         </div>
                     </form>
                 </div>

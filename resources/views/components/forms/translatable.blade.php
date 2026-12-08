@@ -6,7 +6,7 @@
 @endphp
 <div x-data="{ tab: '{{ $languages->firstWhere('is_default', true)?->code ?? $languages->first()?->code }}' }">
     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-        {{ $label }}
+        {{ __($label) }}
         @if ($required)
             <span class="text-danger">*</span>
         @endif
@@ -24,7 +24,7 @@
                     <span class="text-danger">*</span>
                 @endif
                 @if ($language->status !== 'active')
-                    <span class="text-xs text-gray-400">(inactive)</span>
+                    <span class="text-xs text-gray-400">{{ __('(inactive)') }}</span>
                 @endif
             </button>
         @endforeach
@@ -34,11 +34,11 @@
         <div x-show="tab === '{{ $language->code }}'">
             @if ($type === 'textarea')
                 <textarea name="{{ $name }}[{{ $language->code }}]" rows="{{ $rows }}" lang="{{ $language->code }}"
-                    data-translatable aria-label="{{ $label }} ({{ $language->name }})" placeholder="{{ $placeholder }}"
+                    data-translatable aria-label="{{ __($label) }} ({{ $language->name }})" placeholder="{{ $placeholder }}"
                     class="form-textarea">{{ $value[$language->code] ?? '' }}</textarea>
             @else
                 <input type="text" name="{{ $name }}[{{ $language->code }}]" lang="{{ $language->code }}"
-                    data-translatable aria-label="{{ $label }} ({{ $language->name }})"
+                    data-translatable aria-label="{{ __($label) }} ({{ $language->name }})"
                     placeholder="{{ $placeholder }}" value="{{ $value[$language->code] ?? '' }}" class="form-input">
             @endif
         </div>

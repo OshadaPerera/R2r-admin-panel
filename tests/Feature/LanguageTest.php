@@ -45,3 +45,16 @@ test('the default flag cannot be removed directly', function () {
 
     $this->put("/languages/$en->id", ['name' => 'English', 'status' => 'active'])->assertStatus(422);
 });
+
+test('the admin ui switches language from the header', function () {
+    $this->from('/news')->post('/locale', ['locale' => 'si'])->assertRedirect('/news');
+
+    $this->get('/news')->assertOk()->assertSee('පුවත් කළමනාකරණය')->assertSee('lang="si"', false);
+});
+
+test('switching to an unknown or inactive language is refused', function () {
+    Language::where('code', 'ta')->update(['status' => 'inactive']);
+
+    $this->post('/locale', ['locale' => 'ta'])->assertStatus(422);
+    $this->post('/locale', ['locale' => 'xx'])->assertStatus(422);
+});

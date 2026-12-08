@@ -12,7 +12,8 @@
             </button>
             <div class="flex items-center ml-4">
                 @if ($businessProfile && $businessProfile->logo)
-                    <img src="{{ Storage::url($businessProfile->logo) }}" alt="Logo" class="h-8 w-auto mr-3">
+                    <img src="{{ Storage::url($businessProfile->logo) }}" alt="{{ __('Logo') }}"
+                        class="h-8 w-auto mr-3">
                 @endif
                 <div class="font-semibold text-xl text-blue-600 dark:text-blue-400">
                     {{ $businessProfile ? $businessProfile->translate('name') : config('app.name') }}
@@ -22,6 +23,36 @@
 
         <!-- Right side: Search, notifications, profile -->
         <div class="flex items-center space-x-4">
+            <!-- Admin UI language -->
+            @php($uiLanguages = \App\Models\Language::active()->get())
+            @if ($uiLanguages->count() > 1)
+                <div x-data="{ open: false }" class="relative">
+                    <button type="button" @click="open = !open" :aria-expanded="open" aria-haspopup="true"
+                        class="flex items-center text-sm text-gray-700 dark:text-gray-300 focus:outline-none">
+                        <i class="fa-solid fa-language mr-1.5" aria-hidden="true"></i>
+                        <span class="sr-only">{{ __('Language') }}:</span>
+                        {{ $uiLanguages->firstWhere('code', app()->getLocale())?->native_name ?? strtoupper(app()->getLocale()) }}
+                    </button>
+                    <div x-show="open" @click.away="open = false" :class="{ 'block': open, 'hidden': !open }"
+                        class="hidden absolute right-0 mt-2 w-40 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50 border border-gray-200 dark:border-gray-700">
+                        @foreach ($uiLanguages as $uiLanguage)
+                            <form method="POST" action="{{ route('locale.switch') }}">
+                                @csrf
+                                <input type="hidden" name="locale" value="{{ $uiLanguage->code }}">
+                                <button type="submit" lang="{{ $uiLanguage->code }}" @class([
+                                    'block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700',
+                                    'font-semibold text-primary' => $uiLanguage->code === app()->getLocale(),
+                                    'text-gray-700 dark:text-gray-300' =>
+                                        $uiLanguage->code !== app()->getLocale(),
+                                ])>
+                                    {{ $uiLanguage->native_name ?: $uiLanguage->name }}
+                                </button>
+                            </form>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
             <!-- Profile -->
             <div x-data="{ open: false }" class="relative">
                 <button @click="open = !open" class="flex items-center focus:outline-none">
@@ -50,7 +81,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
-                            Settings
+                            {{ __('Settings') }}
                         </div>
                     </a>
                     <div class="border-t border-gray-200 dark:border-gray-700"></div>
@@ -64,7 +95,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                                 </svg>
-                                Logout
+                                {{ __('Logout') }}
                             </div>
                         </button>
                     </form>

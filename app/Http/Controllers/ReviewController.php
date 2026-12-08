@@ -29,7 +29,7 @@ class ReviewController extends Controller
 
         $review->delete();
 
-        return Response::jsonResponse(true, 'Review deleted successfully', ['redirect' => route('reviews.index')]);
+        return Response::jsonResponse(true, __('Review deleted successfully'), ['redirect' => route('reviews.index')]);
     }
 
     public function activate(Review $review): JsonResponse
@@ -37,7 +37,7 @@ class ReviewController extends Controller
 
         $review->update(['status' => 'active']);
 
-        return Response::jsonResponse(true, 'Review activated successfully', ['redirect' => route('reviews.index')]);
+        return Response::jsonResponse(true, __('Review activated successfully'), ['redirect' => route('reviews.index')]);
     }
 
     public function deactivate(Review $review): JsonResponse
@@ -45,6 +45,6 @@ class ReviewController extends Controller
 
         $review->update(['status' => 'inactive']);
 
-        return Response::jsonResponse(true, 'Review deactivated successfully', ['redirect' => route('reviews.index')]);
+        return Response::jsonResponse(true, __('Review deactivated successfully'), ['redirect' => route('reviews.index')]);
     }
 }

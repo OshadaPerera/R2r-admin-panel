@@ -61,7 +61,7 @@ class BusinessProfileController extends Controller
 
             $businessProfile = BusinessProfile::create($data);
 
-            return Response::jsonResponse(true, 'Business Profile Created Successfully', [
+            return Response::jsonResponse(true, __('Business Profile Created Successfully'), [
                 'business_profile' => $businessProfile,
                 'redirect' => route('dashboard', $businessProfile->id),
             ]);
@@ -139,12 +139,12 @@ class BusinessProfileController extends Controller
             }
 
             if (! $hasChanges) {
-                return Response::jsonResponse(false, 'No changes were made to update', [], 422);
+                return Response::jsonResponse(false, __('No changes were made to update'), [], 422);
             }
 
             $businessProfile->update($updateData);
 
-            return Response::jsonResponse(true, 'Business Profile Updated Successfully', [
+            return Response::jsonResponse(true, __('Business Profile Updated Successfully'), [
                 'business_profile' => $businessProfile,
                 'redirect' => route('dashboard'),
             ]);
@@ -168,7 +168,7 @@ class BusinessProfileController extends Controller
 
             $businessProfile->delete();
 
-            return Response::jsonResponse(true, 'Business Profile Deleted Successfully', [
+            return Response::jsonResponse(true, __('Business Profile Deleted Successfully'), [
                 'redirect' => route('business-profile.index'),
             ]);
 

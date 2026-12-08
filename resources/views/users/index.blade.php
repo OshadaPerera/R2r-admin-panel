@@ -2,12 +2,13 @@
     <div x-data="userList">
         <ul class="flex space-x-2 rtl:space-x-reverse">
             <li>
-                <a href="javascript:;" class="text-primary hover:underline">Users</a>
+                <a href="javascript:;" class="text-primary hover:underline">{{ __('Users') }}</a>
             </li>
         </ul>
 
         <div class="panel mt-6">
-            <h5 class="mb-5 text-lg font-semibold dark:text-white-light md:absolute md:top-[25px] md:mb-0">User List</h5>
+            <h5 class="mb-5 text-lg font-semibold dark:text-white-light md:absolute md:top-[25px] md:mb-0">
+                {{ __('User List') }}</h5>
             @can('create users')
                 {{-- Create user modal --}}
                 <div x-data="createUserModal" class="mb-5">
@@ -24,11 +25,11 @@
             <table id="userList" class="table-hover">
                 <thead>
                     <tr>
-                        <th>Username</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Status</th>
-                        <th>Action</th>
+                        <th>{{ __('Username') }}</th>
+                        <th>{{ __('Email') }}</th>
+                        <th>{{ __('Role') }}</th>
+                        <th>{{ __('Status') }}</th>
+                        <th>{{ __('Action') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -175,13 +176,13 @@
             Alpine.data("deleteUserHandler", () => ({
                 deleteUser(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "You won't be able to revert this!",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('You won\'t be able to revert this!')),
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
+                        confirmButtonText: @json(__('Yes, delete it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();

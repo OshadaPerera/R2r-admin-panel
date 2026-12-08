@@ -56,7 +56,7 @@ class VideoController extends Controller
         try {
             $video = Video::create($request->only(['title', 'url', 'status']));
 
-            return Response::jsonResponse(true, 'Video created successfully', [
+            return Response::jsonResponse(true, __('Video created successfully'), [
                 'redirect' => route('videos.index'),
             ]);
         } catch (\Exception $e) {
@@ -90,7 +90,7 @@ class VideoController extends Controller
         try {
             $video->update($request->only(['title', 'url', 'status']));
 
-            return Response::jsonResponse(true, 'Video updated successfully', [
+            return Response::jsonResponse(true, __('Video updated successfully'), [
                 'redirect' => route('videos.index'),
             ]);
         } catch (\Exception $e) {
@@ -106,7 +106,7 @@ class VideoController extends Controller
         try {
             $video->delete();
 
-            return Response::jsonResponse(true, 'Video deleted successfully', ['redirect' => route('videos.index')]);
+            return Response::jsonResponse(true, __('Video deleted successfully'), ['redirect' => route('videos.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
@@ -120,7 +120,7 @@ class VideoController extends Controller
         try {
             $video->update(['status' => 'active']);
 
-            return Response::jsonResponse(true, 'Video activated successfully', ['redirect' => route('videos.index')]);
+            return Response::jsonResponse(true, __('Video activated successfully'), ['redirect' => route('videos.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
@@ -134,7 +134,7 @@ class VideoController extends Controller
         try {
             $video->update(['status' => 'inactive']);
 
-            return Response::jsonResponse(true, 'Video deactivated successfully', ['redirect' => route('videos.index')]);
+            return Response::jsonResponse(true, __('Video deactivated successfully'), ['redirect' => route('videos.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }

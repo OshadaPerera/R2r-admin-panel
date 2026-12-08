@@ -14,6 +14,8 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\WhatWeDoController;
+use App\Models\Language;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
@@ -59,6 +61,15 @@ Route::get('/', [DashboardController::class, 'index'])
     ->name('dashboard');
 
 Route::middleware(['auth'])->group(function () {
+    // Admin UI language switcher (header)
+    Route::post('/locale', function (Request $request) {
+        $code = $request->string('locale')->toString();
+        abort_unless(Language::active()->where('code', $code)->exists(), 422);
+        $request->session()->put('locale', $code);
+
+        return back();
+    })->name('locale.switch');
+
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit')->middleware('can:edit profile settings');
         Route::put('profile', [ProfileController::class, 'update'])->name('profile.update')->middleware('can:edit profile settings');

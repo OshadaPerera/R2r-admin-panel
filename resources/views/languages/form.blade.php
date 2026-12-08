@@ -2,16 +2,16 @@
     <div x-data="languageForm">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="{{ route('languages.index') }}" class="text-primary hover:underline">Languages</a>
+                <a href="{{ route('languages.index') }}" class="text-primary hover:underline">{{ __('Languages') }}</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
-                <span>{{ $language ? 'Edit Language' : 'Add Language' }}</span>
+                <span>{{ $language ? __('Edit Language') : __('Add Language') }}</span>
             </li>
         </ul>
 
         <div class="panel">
             <h5 class="text-xl font-semibold dark:text-white-light mb-6">
-                {{ $language ? 'Edit Language' : 'Add Language' }}
+                {{ $language ? __('Edit Language') : __('Add Language') }}
             </h5>
 
             <form x-ref="form" @submit.prevent="submit">
@@ -23,16 +23,16 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Name <span class="text-danger">*</span>
+                            {{ __('Name') }} <span class="text-danger">*</span>
                         </label>
                         <input type="text" id="name" name="name" value="{{ $language?->name }}"
-                            class="form-input" placeholder="Sinhala" required>
+                            class="form-input" placeholder="{{ __('Sinhala') }}" required>
                     </div>
 
                     <div>
                         <label for="native_name"
                             class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Native Name
+                            {{ __('Native Name') }}
                         </label>
                         <input type="text" id="native_name" name="native_name" value="{{ $language?->native_name }}"
                             class="form-input" placeholder="සිංහල">
@@ -40,13 +40,13 @@
 
                     <div>
                         <label for="code" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Code <span class="text-danger">*</span>
+                            {{ __('Code') }} <span class="text-danger">*</span>
                         </label>
                         @if ($language)
                             <input type="text" id="code" value="{{ $language->code }}" class="form-input"
                                 disabled>
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                The code can't change: saved translations are stored under it.
+                                {{ __('The code can\'t change: saved translations are stored under it.') }}
                             </p>
                         @else
                             <input type="text" id="code" name="code" class="form-input" placeholder="si"
@@ -59,7 +59,7 @@
 
                     <div>
                         <label for="sort_order" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Order
+                            {{ __('Order') }}
                         </label>
                         <input type="number" id="sort_order" name="sort_order" min="0"
                             value="{{ $language?->sort_order ?? 0 }}" class="form-input">
@@ -67,11 +67,11 @@
 
                     <div>
                         <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Status <span class="text-danger">*</span>
+                            {{ __('Status') }} <span class="text-danger">*</span>
                         </label>
                         <select id="status" name="status" class="form-select" required>
-                            <option value="active" @selected(($language?->status ?? 'active') === 'active')>Active</option>
-                            <option value="inactive" @selected($language?->status === 'inactive')>Inactive</option>
+                            <option value="active" @selected(($language?->status ?? 'active') === 'active')>{{ __('Active') }}</option>
+                            <option value="inactive" @selected($language?->status === 'inactive')>{{ __('Inactive') }}</option>
                         </select>
                     </div>
 
@@ -79,7 +79,7 @@
                         <input type="checkbox" id="is_default" name="is_default" value="1" class="form-checkbox"
                             @checked($language?->is_default)>
                         <label for="is_default" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Default language (required on every form, used when a translation is missing)
+                            {{ __('Default language (required on every form, used when a translation is missing)') }}
                         </label>
                     </div>
                 </div>
@@ -88,11 +88,11 @@
                     class="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
                     <a href="{{ route('languages.index') }}" class="btn btn-outline-danger">
                         <i class="fa-solid fa-times mr-2"></i>
-                        Cancel
+                        {{ __('Cancel') }}
                     </a>
                     <button type="submit" class="btn btn-primary" :disabled="submitting">
                         <i class="fa-solid fa-save mr-2"></i>
-                        <span x-text="submitting ? 'Saving...' : 'Save Language'"></span>
+                        <span x-text="submitting ? '{{ __('Saving...') }}' : '{{ __('Save Language') }}'"></span>
                     </button>
                 </div>
             </form>

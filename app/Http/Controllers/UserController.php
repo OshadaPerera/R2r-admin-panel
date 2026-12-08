@@ -62,7 +62,7 @@ class UserController extends Controller
 
             $user->assignRole($request->role);
 
-            return Response::jsonResponse(true, 'User Created Successfully', [
+            return Response::jsonResponse(true, __('User Created Successfully'), [
                 'redirect' => route('users.index'),
             ], 201);
         } catch (\Throwable $e) {
@@ -115,11 +115,11 @@ class UserController extends Controller
 
             // Prevent users from changing their own role
             if ($roleChanged && $user->id === auth()->user()->id) {
-                return Response::jsonResponse(false, 'You cannot change your own role.', [], 403);
+                return Response::jsonResponse(false, __('You cannot change your own role.'), [], 403);
             }
 
             if (! $hasChanges) {
-                return Response::jsonResponse(false, 'No changes were made to update', [], 422);
+                return Response::jsonResponse(false, __('No changes were made to update'), [], 422);
             }
 
             $user->update($userData);
@@ -129,7 +129,7 @@ class UserController extends Controller
                 $user->syncRoles($request->role);
             }
 
-            return Response::jsonResponse(true, 'User Updated Successfully', [
+            return Response::jsonResponse(true, __('User Updated Successfully'), [
                 'redirect' => route('users.index'),
             ]);
         } catch (\Throwable $e) {
@@ -144,7 +144,7 @@ class UserController extends Controller
 
         try {
             if ($user->id === auth()->user()->id) {
-                return Response::jsonResponse(false, 'Cannot delete the logged-in user.', [], 422);
+                return Response::jsonResponse(false, __('Cannot delete the logged-in user.'), [], 422);
             }
 
             // Check for related records
@@ -157,7 +157,7 @@ class UserController extends Controller
 
             $user->delete();
 
-            return Response::jsonResponse(true, 'User Deleted Successfully', [
+            return Response::jsonResponse(true, __('User Deleted Successfully'), [
                 'redirect' => route('users.index'),
             ]);
         } catch (\Throwable $e) {

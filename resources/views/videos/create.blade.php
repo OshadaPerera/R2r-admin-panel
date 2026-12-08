@@ -2,17 +2,18 @@
     <div x-data="videoCreate">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="{{ route('videos.index') }}" class="text-primary hover:underline">Videos</a>
+                <a href="{{ route('videos.index') }}" class="text-primary hover:underline">{{ __('Videos') }}</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
-                <span>Create Video</span>
+                <span>{{ __('Create Video') }}</span>
             </li>
         </ul>
 
         <div class="panel">
             <div class="mb-6">
-                <h5 class="text-xl font-semibold dark:text-white-light">Add New Video</h5>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Add a new video by providing the video URL</p>
+                <h5 class="text-xl font-semibold dark:text-white-light">{{ __('Add New Video') }}</h5>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                    {{ __('Add a new video by providing the video URL') }}</p>
             </div>
 
             <form @submit.prevent="submit">
@@ -22,7 +23,7 @@
                     {{-- Video URL --}}
                     <div>
                         <label for="url" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Video URL <span class="text-danger">*</span>
+                            {{ __('Video URL') }} <span class="text-danger">*</span>
                         </label>
                         <input type="url" id="url" name="url" x-model="formData.url" class="form-input"
                             placeholder="https://www.youtube.com/embed/..." required>
@@ -38,11 +39,11 @@
                     {{-- Status --}}
                     <div>
                         <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Status <span class="text-danger">*</span>
+                            {{ __('Status') }} <span class="text-danger">*</span>
                         </label>
                         <select id="status" name="status" x-model="formData.status" class="form-select" required>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
+                            <option value="active">{{ __('Active') }}</option>
+                            <option value="inactive">{{ __('Inactive') }}</option>
                         </select>
                         <template x-if="errors.status">
                             <p class="text-danger text-xs mt-1" x-text="errors.status[0]"></p>
@@ -52,7 +53,7 @@
                     {{-- Video Preview --}}
                     <div x-show="formData.url" x-transition>
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Video Preview
+                            {{ __('Video Preview') }}
                         </label>
                         <div class="aspect-video bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden">
                             <iframe :src="formData.url" class="w-full h-full" frameborder="0"
@@ -68,11 +69,11 @@
                     class="flex items-center justify-end gap-3 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
                     <a href="{{ route('videos.index') }}" class="btn btn-outline-danger">
                         <i class="fa-solid fa-times mr-2"></i>
-                        Cancel
+                        {{ __('Cancel') }}
                     </a>
                     <button type="submit" class="btn btn-primary" :disabled="submitting">
                         <i class="fa-solid fa-save mr-2"></i>
-                        <span x-text="submitting ? 'Creating...' : 'Create Video'"></span>
+                        <span x-text="submitting ? '{{ __('Creating...') }}' : '{{ __('Create Video') }}'"></span>
                     </button>
                 </div>
             </form>

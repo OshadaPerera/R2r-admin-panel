@@ -2,7 +2,7 @@
     <div x-data="slideShow">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="{{ route('slider.index') }}" class="text-primary hover:underline">Slider</a>
+                <a href="{{ route('slider.index') }}" class="text-primary hover:underline">{{ __('Slider') }}</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
                 <span>Slide #{{ $slide->order }}</span>
@@ -50,13 +50,13 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success/10 text-success font-medium">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Active
+                                            {{ __('Active') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 font-medium">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Inactive
+                                            {{ __('Inactive') }}
                                         </span>
                                     @endif
                                 </span>
@@ -65,13 +65,13 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-primary/10 text-primary font-medium">
                                             <i class="fa-solid fa-image text-[10px] mr-1"></i>
-                                            Image
+                                            {{ __('Image') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-warning/10 text-warning font-medium">
                                             <i class="fa-solid fa-video text-[10px] mr-1"></i>
-                                            Video
+                                            {{ __('Video') }}
                                         </span>
                                     @endif
                                 </span>
@@ -80,13 +80,13 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-blue-500/10 text-blue-500 font-medium">
                                             <i class="fa-solid fa-mobile-screen text-[10px] mr-1"></i>
-                                            Small Screen
+                                            {{ __('Small Screen') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-purple-500/10 text-purple-500 font-medium">
                                             <i class="fa-solid fa-desktop text-[10px] mr-1"></i>
-                                            Large Screen
+                                            {{ __('Large Screen') }}
                                         </span>
                                     @endif
                                 </span>
@@ -114,11 +114,13 @@
 
                     <div class="grid grid-cols-2 gap-4 text-sm">
                         <div>
-                            <h6 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Media Path</h6>
+                            <h6 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">
+                                {{ __('Media Path') }}</h6>
                             <p class="text-xs text-gray-500 dark:text-gray-400 font-mono">{{ $slide->media_path }}</p>
                         </div>
                         <div>
-                            <h6 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Order</h6>
+                            <h6 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Order') }}
+                            </h6>
                             <p class="text-gray-600 dark:text-gray-400">{{ $slide->order }}</p>
                         </div>
                     </div>
@@ -130,7 +132,7 @@
         <div class="flex items-center gap-3">
             <a href="{{ route('slider.index') }}" class="btn btn-outline-primary">
                 <i class="fa-solid fa-arrow-left mr-2"></i>
-                Back to Slides
+                {{ __('Back to Slides') }}
             </a>
         </div>
     </div>

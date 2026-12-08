@@ -57,7 +57,7 @@ class RoleController extends Controller
 
             $role->syncPermissions($request->permissions);
 
-            return Response::jsonResponse(true, 'Role Created Successfully', [
+            return Response::jsonResponse(true, __('Role Created Successfully'), [
                 'redirect' => route('roles.index'),
             ], 201);
         } catch (\Throwable $e) {
@@ -90,7 +90,7 @@ class RoleController extends Controller
     {
         // Prevent editing Super Admin role
         if ($role->id === 1) {
-            return Response::jsonResponse(false, 'Cannot edit Super Admin role', [], 403);
+            return Response::jsonResponse(false, __('Cannot edit Super Admin role'), [], 403);
         }
 
         $validator = Validator::make($request->all(), [
@@ -120,7 +120,7 @@ class RoleController extends Controller
             }
 
             if (! $hasChanges) {
-                return Response::jsonResponse(false, 'No changes were made to update', [], 422);
+                return Response::jsonResponse(false, __('No changes were made to update'), [], 422);
             }
 
             $role->update([
@@ -129,7 +129,7 @@ class RoleController extends Controller
 
             $role->syncPermissions($request->permissions);
 
-            return Response::jsonResponse(true, 'Role Updated Successfully', [
+            return Response::jsonResponse(true, __('Role Updated Successfully'), [
                 'redirect' => route('roles.index'),
             ]);
         } catch (\Throwable $e) {
@@ -146,7 +146,7 @@ class RoleController extends Controller
     {
         // Prevent deleting Super Admin role
         if ($role->id === 1) {
-            return Response::jsonResponse(false, 'Cannot delete Super Admin role', [], 403);
+            return Response::jsonResponse(false, __('Cannot delete Super Admin role'), [], 403);
         }
 
         try {
@@ -157,7 +157,7 @@ class RoleController extends Controller
 
             $role->delete();
 
-            return Response::jsonResponse(true, 'Role Deleted Successfully', [
+            return Response::jsonResponse(true, __('Role Deleted Successfully'), [
                 'redirect' => route('roles.index'),
             ]);
         } catch (\Throwable $e) {

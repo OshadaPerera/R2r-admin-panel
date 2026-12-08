@@ -68,7 +68,7 @@ class GalleryController extends Controller
                 $request->file('cover_image')
             );
 
-            return Response::jsonResponse(true, 'Album created successfully', [
+            return Response::jsonResponse(true, __('Album created successfully'), [
                 'redirect' => route('gallery.show', $album),
             ]);
         } catch (\Exception $e) {
@@ -128,7 +128,7 @@ class GalleryController extends Controller
                 $request->file('cover_image')
             );
 
-            return Response::jsonResponse(true, 'Album updated successfully', [
+            return Response::jsonResponse(true, __('Album updated successfully'), [
                 'redirect' => route('gallery.show', $gallery),
             ]);
         } catch (\Exception $e) {
@@ -151,7 +151,7 @@ class GalleryController extends Controller
         try {
             $this->albumService->deleteAlbum($gallery);
 
-            return Response::jsonResponse(true, 'Album deleted successfully', ['redirect' => route('gallery.index')]);
+            return Response::jsonResponse(true, __('Album deleted successfully'), ['redirect' => route('gallery.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
@@ -165,7 +165,7 @@ class GalleryController extends Controller
         try {
             $this->albumService->updateStatus($gallery, 'active');
 
-            return Response::jsonResponse(true, 'Album activated successfully', ['redirect' => route('gallery.index')]);
+            return Response::jsonResponse(true, __('Album activated successfully'), ['redirect' => route('gallery.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
@@ -179,7 +179,7 @@ class GalleryController extends Controller
         try {
             $this->albumService->updateStatus($gallery, 'inactive');
 
-            return Response::jsonResponse(true, 'Album deactivated successfully', ['redirect' => route('gallery.index')]);
+            return Response::jsonResponse(true, __('Album deactivated successfully'), ['redirect' => route('gallery.index')]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }
@@ -207,7 +207,7 @@ class GalleryController extends Controller
         try {
             $this->albumService->addImagesToAlbum($gallery, $request->file('images'));
 
-            return Response::jsonResponse(true, 'Images added successfully', ['redirect' => route('gallery.show', $gallery)]);
+            return Response::jsonResponse(true, __('Images added successfully'), ['redirect' => route('gallery.show', $gallery)]);
         } catch (\Exception $e) {
             Log::error('Failed to add images to gallery album', [
                 'album_id' => $gallery->id,
@@ -226,12 +226,12 @@ class GalleryController extends Controller
     {
         try {
             if ($image->album_id !== $gallery->id) {
-                return Response::jsonResponse(false, 'Image does not belong to this album', [], 403);
+                return Response::jsonResponse(false, __('Image does not belong to this album'), [], 403);
             }
 
             $this->albumService->deleteImage($image);
 
-            return Response::jsonResponse(true, 'Image deleted successfully', ['redirect' => route('gallery.show', $gallery)]);
+            return Response::jsonResponse(true, __('Image deleted successfully'), ['redirect' => route('gallery.show', $gallery)]);
         } catch (\Exception $e) {
             return Response::jsonResponse(false, ucwords($e->getMessage()), [], 500);
         }

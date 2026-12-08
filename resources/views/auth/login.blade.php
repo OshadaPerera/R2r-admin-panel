@@ -5,7 +5,7 @@
         <div class="p-6">
             @if ($businessProfile && $businessProfile->logo)
                 <div class="flex justify-center mb-6">
-                    <img src="{{ Storage::url($businessProfile->logo) }}" alt="Logo" class="h-16 w-auto">
+                    <img src="{{ Storage::url($businessProfile->logo) }}" alt="{{ __('Logo') }}" class="h-16 w-auto">
                 </div>
             @endif
             <div class="mb-3">

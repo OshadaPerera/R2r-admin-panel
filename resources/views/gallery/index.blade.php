@@ -2,30 +2,30 @@
     <div x-data="albumList">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="javascript:;" class="text-primary hover:underline font-semibold">Gallery</a>
+                <a href="javascript:;" class="text-primary hover:underline font-semibold">{{ __('Gallery') }}</a>
             </li>
         </ul>
 
         <div class="panel">
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <h5 class="text-xl font-semibold dark:text-white-light">Gallery Albums</h5>
+                <h5 class="text-xl font-semibold dark:text-white-light">{{ __('Gallery Albums') }}</h5>
 
                 <div class="flex items-center gap-3">
                     {{-- Status Filter --}}
                     <div class="flex items-center gap-2">
                         <label for="status-filter"
-                            class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Filter:</label>
+                            class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">{{ __('Filter:') }}</label>
                         <select id="status-filter" x-model="status" @change="filterAlbums" class="form-select w-40">
-                            <option value="all">All Albums</option>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
+                            <option value="all">{{ __('All Albums') }}</option>
+                            <option value="active">{{ __('Active') }}</option>
+                            <option value="inactive">{{ __('Inactive') }}</option>
                         </select>
                     </div>
 
                     @can('create gallery')
                         <a href="{{ route('gallery.create') }}" class="btn btn-primary">
                             <i class="fa-solid fa-plus mr-2"></i>
-                            Add Album
+                            {{ __('Add Album') }}
                         </a>
                     @endcan
                 </div>
@@ -37,12 +37,13 @@
                     <div class="mb-4">
                         <i class="fa-solid fa-images text-gray-300 dark:text-gray-600 text-6xl"></i>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No Albums Found</h3>
+                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">{{ __('No Albums Found') }}
+                    </h3>
                     <p class="text-sm text-gray-500 dark:text-gray-400">
                         @if ($status !== 'all')
                             No {{ $status }} albums available. Try changing the filter.
                         @else
-                            Start by creating your first album.
+                            {{ __('Start by creating your first album.') }}
                         @endif
                     </p>
                 </div>
@@ -70,13 +71,13 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success text-white font-medium shadow-sm">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Active
+                                            {{ __('Active') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-500 text-white font-medium shadow-sm">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Inactive
+                                            {{ __('Inactive') }}
                                         </span>
                                     @endif
                                 </div>
@@ -110,13 +111,13 @@
                                         <a href="{{ route('gallery.show', $album) }}"
                                             class="flex-1 btn btn-outline-primary btn-sm">
                                             <i class="fa-solid fa-eye mr-1"></i>
-                                            View
+                                            {{ __('View') }}
                                         </a>
                                     @endcan
 
                                     @can('edit gallery')
                                         <a href="{{ route('gallery.edit', $album) }}" class="btn btn-outline-info btn-sm"
-                                            x-tooltip.raw="Edit Album">
+                                            x-tooltip.raw="{{ __('Edit Album') }}">
                                             <i class="fa-solid fa-pen"></i>
                                         </a>
                                     @endcan
@@ -124,7 +125,7 @@
                                     @if ($album->status === 'active')
                                         @can('deactivate gallery')
                                             <button type="button" class="btn btn-outline-warning btn-sm"
-                                                x-tooltip.raw="Deactivate"
+                                                x-tooltip.raw="{{ __('Deactivate') }}"
                                                 @click="deactivate('{{ route('gallery.deactivate', $album->id) }}')">
                                                 <i class="fa-solid fa-toggle-on"></i>
                                             </button>
@@ -132,7 +133,7 @@
                                     @else
                                         @can('activate gallery')
                                             <button type="button" class="btn btn-outline-success btn-sm"
-                                                x-tooltip.raw="Activate"
+                                                x-tooltip.raw="{{ __('Activate') }}"
                                                 @click="activate('{{ route('gallery.activate', $album->id) }}')">
                                                 <i class="fa-solid fa-toggle-off"></i>
                                             </button>
@@ -140,7 +141,8 @@
                                     @endif
 
                                     @can('delete gallery')
-                                        <button type="button" class="btn btn-outline-danger btn-sm" x-tooltip.raw="Delete"
+                                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                            x-tooltip.raw="{{ __('Delete') }}"
                                             @click="destroy('{{ route('gallery.destroy', $album->id) }}')">
                                             <i class="fa-solid fa-trash"></i>
                                         </button>
@@ -165,13 +167,13 @@
 
                 destroy(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This album and all its images will be deleted permanently!",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This album and all its images will be deleted permanently!')),
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
+                        confirmButtonText: @json(__('Yes, delete it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();
@@ -184,13 +186,13 @@
 
                 activate(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This album will be activated.",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This album will be activated.')),
                         icon: 'question',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, activate it!'
+                        confirmButtonText: @json(__('Yes, activate it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();
@@ -203,13 +205,13 @@
 
                 deactivate(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This album will be deactivated.",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This album will be deactivated.')),
                         icon: 'question',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, deactivate it!'
+                        confirmButtonText: @json(__('Yes, deactivate it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();

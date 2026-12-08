@@ -2,7 +2,7 @@
     <div x-data="albumShow">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="{{ route('what-we-do.index') }}" class="text-primary hover:underline">What We Do</a>
+                <a href="{{ route('what-we-do.index') }}" class="text-primary hover:underline">{{ __('What We Do') }}</a>
             </li>
             <li class="before:content-['/'] ltr:before:mr-2 rtl:before:ml-2">
                 <span>{{ $album->translate('title') }}</span>
@@ -38,13 +38,13 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success/10 text-success font-medium">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Active
+                                            {{ __('Active') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 font-medium">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Inactive
+                                            {{ __('Inactive') }}
                                         </span>
                                     @endif
                                 </span>
@@ -66,7 +66,8 @@
 
                     @if ($album->translate('description'))
                         <div class="mb-4">
-                            <h6 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Description</h6>
+                            <h6 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                                {{ __('Description') }}</h6>
                             <p class="text-sm text-gray-600 dark:text-gray-400">{{ $album->translate('description') }}
                             </p>
                         </div>
@@ -78,12 +79,12 @@
         {{-- Album Images --}}
         <div class="panel">
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <h5 class="text-xl font-semibold dark:text-white-light">Album Images</h5>
+                <h5 class="text-xl font-semibold dark:text-white-light">{{ __('Album Images') }}</h5>
 
                 @can('add what we do images')
                     <button @click="openAddImagesModal" class="btn btn-primary">
                         <i class="fa-solid fa-plus mr-2"></i>
-                        Add Images
+                        {{ __('Add Images') }}
                     </button>
                 @endcan
             </div>
@@ -93,14 +94,15 @@
                     <div class="mb-4">
                         <i class="fa-solid fa-images text-gray-300 dark:text-gray-600 text-6xl"></i>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No Images Yet</h3>
+                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">{{ __('No Images Yet') }}
+                    </h3>
                     <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        Start by adding images to this album.
+                        {{ __('Start by adding images to this album.') }}
                     </p>
                     @can('add what we do images')
                         <button @click="openAddImagesModal" class="btn btn-primary btn-sm">
                             <i class="fa-solid fa-plus mr-2"></i>
-                            Add Images
+                            {{ __('Add Images') }}
                         </button>
                     @endcan
                 </div>
@@ -109,7 +111,7 @@
                     @foreach ($album->images as $image)
                         <div
                             class="relative group aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
-                            <img src="{{ asset('storage/' . $image->image_path) }}" alt="Album image"
+                            <img src="{{ asset('storage/' . $image->image_path) }}" alt="{{ __('Album image') }}"
                                 class="w-full h-full object-cover">
 
                             {{-- Hover Overlay --}}
@@ -168,7 +170,7 @@
 
                             <div class="mb-4">
                                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                                    Select Images <span class="text-danger">*</span>
+                                    {{ __('Select Images') }} <span class="text-danger">*</span>
                                 </label>
                                 <input type="file" @change="handleImages" accept="image/*" multiple
                                     class="form-input">
@@ -185,7 +187,7 @@
                                     <template x-for="(preview, index) in imagePreviews" :key="index">
                                         <div
                                             class="relative aspect-square rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
-                                            <img :src="preview" alt="Preview"
+                                            <img :src="preview" alt="{{ __('Preview') }}"
                                                 class="w-full h-full object-cover">
                                             <button type="button" @click="removeImage(index)"
                                                 class="absolute -top-1 -right-1 bg-danger text-white rounded-full h-5 w-5 flex items-center justify-center hover:bg-danger/80">
@@ -199,11 +201,12 @@
 
                         <div class="bg-gray-50 dark:bg-gray-900 px-6 py-4 flex items-center justify-end gap-3">
                             <button type="button" @click="closeAddImagesModal" class="btn btn-outline-danger">
-                                Cancel
+                                {{ __('Cancel') }}
                             </button>
                             <button type="submit" class="btn btn-primary"
                                 :disabled="submitting || imagePreviews.length === 0">
-                                <span x-text="submitting ? 'Adding...' : 'Add Images'"></span>
+                                <span
+                                    x-text="submitting ? '{{ __('Adding...') }}' : '{{ __('Add Images') }}'"></span>
                             </button>
                         </div>
                     </form>
@@ -223,7 +226,7 @@
                         class="absolute -top-10 right-0 text-white hover:text-gray-300">
                         <i class="fa-solid fa-times text-2xl"></i>
                     </button>
-                    <img :src="viewingImage" alt="Full size" class="w-full rounded-lg">
+                    <img :src="viewingImage" alt="{{ __('Full size') }}" class="w-full rounded-lg">
                 </div>
             </div>
         </div>
@@ -294,13 +297,13 @@
 
                 deleteImage(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This image will be deleted permanently!",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This image will be deleted permanently!')),
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
+                        confirmButtonText: @json(__('Yes, delete it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();

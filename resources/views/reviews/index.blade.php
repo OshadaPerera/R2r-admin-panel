@@ -2,13 +2,13 @@
     <div x-data="reviewList">
         <ul class="flex space-x-2 rtl:space-x-reverse mb-6">
             <li>
-                <a href="javascript:;" class="text-primary hover:underline font-semibold">Reviews</a>
+                <a href="javascript:;" class="text-primary hover:underline font-semibold">{{ __('Reviews') }}</a>
             </li>
         </ul>
 
         <div class="panel">
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <h5 class="text-xl font-semibold dark:text-white-light">Customer Reviews</h5>
+                <h5 class="text-xl font-semibold dark:text-white-light">{{ __('Customer Reviews') }}</h5>
 
                 {{-- Status Filter --}}
                 <div class="flex items-center gap-2">
@@ -16,9 +16,9 @@
                         class="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">Filter by
                         Status:</label>
                     <select id="status-filter" x-model="status" @change="filterReviews" class="form-select w-40">
-                        <option value="all">All Reviews</option>
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
+                        <option value="all">{{ __('All Reviews') }}</option>
+                        <option value="active">{{ __('Active') }}</option>
+                        <option value="inactive">{{ __('Inactive') }}</option>
                     </select>
                 </div>
             </div>
@@ -29,12 +29,13 @@
                     <div class="mb-4">
                         <i class="fa-solid fa-star text-gray-300 dark:text-gray-600 text-6xl"></i>
                     </div>
-                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No Reviews Found</h3>
+                    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">{{ __('No Reviews Found') }}
+                    </h3>
                     <p class="text-sm text-gray-500 dark:text-gray-400">
                         @if ($status !== 'all')
                             No {{ $status }} reviews available. Try changing the filter.
                         @else
-                            There are no reviews yet.
+                            {{ __('There are no reviews yet.') }}
                         @endif
                     </p>
                 </div>
@@ -56,7 +57,8 @@
                                             <div class="font-semibold text-base text-gray-900 dark:text-white truncate">
                                                 {{ $review->name }}</div>
                                             <div class="text-xs text-gray-500 dark:text-gray-400">
-                                                {{ \Carbon\Carbon::parse($review->created_at)->format('M d, Y') }}</div>
+                                                {{ \Carbon\Carbon::parse($review->created_at)->format('M d, Y') }}
+                                            </div>
                                         </div>
                                     </div>
 
@@ -66,7 +68,7 @@
                                             @can('deactivate review')
                                                 <button type="button"
                                                     class="p-2 rounded-lg text-success hover:bg-success/10 transition-all duration-200"
-                                                    x-tooltip.raw="Deactivate Review"
+                                                    x-tooltip.raw="{{ __('Deactivate Review') }}"
                                                     @click="deactivate('{{ route('reviews.deactivate', $review->id) }}')">
                                                     <i class="fa-solid fa-check text-lg"></i>
                                                 </button>
@@ -75,7 +77,7 @@
                                             @can('activate review')
                                                 <button type="button"
                                                     class="p-2 rounded-lg text-warning hover:bg-warning/10 transition-all duration-200"
-                                                    x-tooltip.raw="Activate Review"
+                                                    x-tooltip.raw="{{ __('Activate Review') }}"
                                                     @click="activate('{{ route('reviews.activate', $review->id) }}')">
                                                     <i class="fa-solid fa-star text-lg"></i>
                                                 </button>
@@ -85,7 +87,7 @@
                                         @can('delete review')
                                             <button type="button"
                                                 class="p-2 rounded-lg text-danger hover:bg-danger/10 transition-all duration-200"
-                                                x-tooltip.raw="Delete Review"
+                                                x-tooltip.raw="{{ __('Delete Review') }}"
                                                 @click="destroy('{{ route('reviews.destroy', $review->id) }}')">
                                                 <i class="fa-solid fa-trash text-lg"></i>
                                             </button>
@@ -99,13 +101,13 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-success/10 text-success font-medium">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Active
+                                            {{ __('Active') }}
                                         </span>
                                     @else
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 text-xs rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 font-medium">
                                             <i class="fa-solid fa-circle text-[6px] mr-1.5"></i>
-                                            Inactive
+                                            {{ __('Inactive') }}
                                         </span>
                                     @endif
                                 </div>
@@ -119,7 +121,8 @@
                                     @if (strlen($review->message) > 150)
                                         <button @click="expanded = !expanded"
                                             class="text-xs text-primary mt-2 hover:underline font-medium inline-flex items-center">
-                                            <span x-text="expanded ? 'Show less' : 'Show more'"></span>
+                                            <span
+                                                x-text="expanded ? '{{ __('Show less') }}' : '{{ __('Show more') }}'"></span>
                                             <i class="fa-solid fa-chevron-down text-[10px] ml-1 transition-transform duration-200"
                                                 :class="expanded ? 'rotate-180' : ''"></i>
                                         </button>
@@ -147,13 +150,13 @@
 
                 destroy(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This review will be deleted permanently!",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This review will be deleted permanently!')),
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
+                        confirmButtonText: @json(__('Yes, delete it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();
@@ -167,13 +170,13 @@
 
                 activate(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This review will be activated.",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This review will be activated.')),
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, activate it!'
+                        confirmButtonText: @json(__('Yes, activate it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();
@@ -187,13 +190,13 @@
 
                 deactivate(url) {
                     Swal.fire({
-                        title: 'Are you sure?',
-                        text: "This review will be deactivated.",
+                        title: @json(__('Are you sure?')),
+                        text: @json(__('This review will be deactivated.')),
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
                         cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, deactivate it!'
+                        confirmButtonText: @json(__('Yes, deactivate it!'))
                     }).then((result) => {
                         if (result.isConfirmed) {
                             const formData = new FormData();
