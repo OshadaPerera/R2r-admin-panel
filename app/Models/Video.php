@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Video extends Model
@@ -18,9 +19,10 @@ class Video extends Model
     ];
 
     /**
-     * Scope a query to only include active videos
+     * @param  Builder<Video>  $query
+     * @return Builder<Video>
      */
-    public function scopeActive($query)
+    public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', 'active');
     }

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -16,7 +18,7 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): View
     {
 
         $roles = Role::where('id', '!=', 1)->get();
@@ -28,7 +30,7 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|unique:users,name|min:3',
@@ -73,7 +75,7 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, User $user)
+    public function update(Request $request, User $user): JsonResponse
     {
 
         $validator = Validator::make($request->all(), [
@@ -105,7 +107,7 @@ class UserController extends Controller
             // Check if role has changed
             $roleChanged = false;
             if ($user->roles->isNotEmpty() && $request->role) {
-                if ($user->roles->first()->name !== $request->role) {
+                if ($user->getRoleNames()->first() !== $request->role) {
                     $roleChanged = true;
                     $hasChanges = true;
                 }
@@ -137,7 +139,7 @@ class UserController extends Controller
         }
     }
 
-    public function destroy(User $user)
+    public function destroy(User $user): JsonResponse
     {
 
         try {

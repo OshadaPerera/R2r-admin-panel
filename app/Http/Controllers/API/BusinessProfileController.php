@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\BusinessProfile;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Storage;
@@ -13,7 +14,7 @@ class BusinessProfileController extends Controller
     /**
      * Display the business profile.
      */
-    public function index()
+    public function index(): JsonResponse
     {
         try {
             $businessProfile = BusinessProfile::first();

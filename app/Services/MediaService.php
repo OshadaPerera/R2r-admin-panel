@@ -28,7 +28,7 @@ class MediaService
         try {
             // Ensure directory exists
             if (! Storage::disk('public')->exists($directory)) {
-                Storage::disk('public')->makeDirectory($directory, 0755, true);
+                Storage::disk('public')->makeDirectory($directory);
             }
 
             // Generate a unique filename
@@ -129,7 +129,7 @@ class MediaService
         try {
             // Ensure directory exists
             if (! Storage::disk('public')->exists($directory)) {
-                Storage::disk('public')->makeDirectory($directory, 0755, true);
+                Storage::disk('public')->makeDirectory($directory);
             }
 
             $width = $width ?? config('image.thumbnail.width', 300);
@@ -169,7 +169,7 @@ class MediaService
         try {
             // Ensure directory exists
             if (! Storage::disk('public')->exists($directory)) {
-                Storage::disk('public')->makeDirectory($directory, 0755, true);
+                Storage::disk('public')->makeDirectory($directory);
             }
 
             // Validate video file

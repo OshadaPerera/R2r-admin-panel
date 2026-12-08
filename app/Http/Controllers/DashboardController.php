@@ -6,13 +6,14 @@ use App\Models\Album;
 use App\Models\Review;
 use App\Models\User;
 use App\Models\Video;
+use Illuminate\Contracts\View\View;
 
 class DashboardController extends Controller
 {
     /**
      * Display the dashboard with statistics
      */
-    public function index()
+    public function index(): View
     {
         $stats = [];
 

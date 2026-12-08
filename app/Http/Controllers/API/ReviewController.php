@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\Review;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -11,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class ReviewController extends Controller
 {
-    public function index()
+    public function index(): JsonResponse
     {
         try {
             $reviews = Review::select('id', 'name', 'message', 'rating')->where('status', 'active')->get();
@@ -28,7 +29,7 @@ class ReviewController extends Controller
         }
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         try {
             $request->validate([

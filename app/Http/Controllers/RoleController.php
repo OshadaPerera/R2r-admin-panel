@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -13,7 +16,7 @@ class RoleController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): View
     {
         // Get all roles except Super Admin (id = 1)
         $roles = Role::where('id', '!=', 1)->with('permissions')->get();
@@ -24,7 +27,7 @@ class RoleController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): View
     {
         $groupedPermissions = config('custom.permissions');
 
@@ -34,7 +37,7 @@ class RoleController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|unique:roles,name|min:3',
@@ -67,7 +70,7 @@ class RoleController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Role $role)
+    public function edit(Role $role): RedirectResponse|View
     {
         // Prevent editing Super Admin role
         if ($role->id === 1) {
@@ -83,7 +86,7 @@ class RoleController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Role $role)
+    public function update(Request $request, Role $role): JsonResponse
     {
         // Prevent editing Super Admin role
         if ($role->id === 1) {
@@ -110,7 +113,7 @@ class RoleController extends Controller
 
             // Check if permissions have changed
             $currentPermissions = $role->permissions->pluck('name')->sort()->values()->toArray();
-            $newPermissions = collect($request->permissions)->sort()->values()->toArray();
+            $newPermissions = collect((array) $request->input('permissions', []))->sort()->values()->toArray();
 
             if ($currentPermissions !== $newPermissions) {
                 $hasChanges = true;
@@ -139,7 +142,7 @@ class RoleController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Role $role)
+    public function destroy(Role $role): JsonResponse
     {
         // Prevent deleting Super Admin role
         if ($role->id === 1) {

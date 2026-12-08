@@ -3,13 +3,14 @@
 namespace App\Services;
 
 use App\Models\SliderSlide;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class SliderService
 {
-    protected $mediaService;
+    protected MediaService $mediaService;
 
     public function __construct(MediaService $mediaService)
     {
@@ -19,7 +20,8 @@ class SliderService
     /**
      * Get all slides by screen size with optional status filter
      */
-    public function getSlidesByScreenSize(string $screenSize, ?string $status = 'all')
+    /** @return Collection<int, SliderSlide> */
+    public function getSlidesByScreenSize(string $screenSize, ?string $status = 'all'): Collection
     {
         return SliderSlide::ofScreenSize($screenSize)
             ->when($status !== 'all', function ($query) use ($status) {
@@ -32,7 +34,8 @@ class SliderService
     /**
      * Get all slides with optional status filter
      */
-    public function getAllSlides(?string $status = 'all')
+    /** @return Collection<int, SliderSlide> */
+    public function getAllSlides(?string $status = 'all'): Collection
     {
         return SliderSlide::when($status !== 'all', function ($query) use ($status) {
             return $query->where('status', $status);
@@ -44,7 +47,7 @@ class SliderService
     /**
      * Get a single slide by ID
      */
-    public function getSlideById(int $slideId)
+    public function getSlideById(int $slideId): SliderSlide
     {
         return SliderSlide::findOrFail($slideId);
     }
@@ -52,7 +55,8 @@ class SliderService
     /**
      * Create a new slide
      */
-    public function createSlide(array $data, ?UploadedFile $mediaFile = null)
+    /** @param  array<string, mixed>  $data */
+    public function createSlide(array $data, ?UploadedFile $mediaFile = null): SliderSlide
     {
         DB::beginTransaction();
         try {
@@ -94,7 +98,8 @@ class SliderService
     /**
      * Update a slide
      */
-    public function updateSlide(SliderSlide $slide, array $data, ?UploadedFile $mediaFile = null)
+    /** @param  array<string, mixed>  $data */
+    public function updateSlide(SliderSlide $slide, array $data, ?UploadedFile $mediaFile = null): SliderSlide
     {
         DB::beginTransaction();
         try {
@@ -138,7 +143,7 @@ class SliderService
     /**
      * Delete a slide
      */
-    public function deleteSlide(SliderSlide $slide)
+    public function deleteSlide(SliderSlide $slide): bool
     {
         DB::beginTransaction();
         try {
@@ -166,7 +171,7 @@ class SliderService
     /**
      * Update slide status
      */
-    public function updateStatus(SliderSlide $slide, string $status)
+    public function updateStatus(SliderSlide $slide, string $status): bool
     {
         return $slide->update(['status' => $status]);
     }
@@ -174,7 +179,8 @@ class SliderService
     /**
      * Reorder slides
      */
-    public function reorderSlides(array $slideOrders)
+    /** @param  array<int, array<string, mixed>>  $slideOrders */
+    public function reorderSlides(array $slideOrders): bool
     {
         DB::beginTransaction();
         try {

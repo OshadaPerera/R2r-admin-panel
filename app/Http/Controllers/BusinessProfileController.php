@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\BusinessProfile;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -11,14 +13,14 @@ use Illuminate\Support\Facades\Validator;
 
 class BusinessProfileController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $businessProfile = BusinessProfile::first();
 
         return view('business-profile.index', compact('businessProfile'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
@@ -82,7 +84,7 @@ class BusinessProfileController extends Controller
     //     }
     // }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, string $id): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
@@ -153,7 +155,7 @@ class BusinessProfileController extends Controller
         }
     }
 
-    public function destroy($id)
+    public function destroy(string $id): JsonResponse
     {
         try {
             $businessProfile = BusinessProfile::findOrFail($id);

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Album;
 use App\Models\AlbumImage;
 use App\Services\AlbumService;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -12,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 
 class WhatWeDoController extends Controller
 {
-    protected $albumService;
+    protected AlbumService $albumService;
 
     public function __construct(AlbumService $albumService)
     {
@@ -22,7 +24,7 @@ class WhatWeDoController extends Controller
     /**
      * Display a listing of What We Do albums
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $status = $request->input('status', 'all');
         $albums = $this->albumService->getAlbumsByType('whatwedo', $status);
@@ -33,7 +35,7 @@ class WhatWeDoController extends Controller
     /**
      * Show the form for creating a new album
      */
-    public function create()
+    public function create(): View
     {
         return view('what-we-do.create');
     }
@@ -41,7 +43,7 @@ class WhatWeDoController extends Controller
     /**
      * Store a newly created album
      */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
@@ -82,7 +84,7 @@ class WhatWeDoController extends Controller
     /**
      * Display the specified album
      */
-    public function show(Album $whatWeDo)
+    public function show(Album $whatWeDo): View
     {
         $album = $this->albumService->getAlbumWithImages($whatWeDo->id);
 
@@ -92,7 +94,7 @@ class WhatWeDoController extends Controller
     /**
      * Show the form for editing the specified album
      */
-    public function edit(Album $whatWeDo)
+    public function edit(Album $whatWeDo): View
     {
         return view('what-we-do.edit', ['album' => $whatWeDo]);
     }
@@ -100,7 +102,7 @@ class WhatWeDoController extends Controller
     /**
      * Update the specified album
      */
-    public function update(Request $request, Album $whatWeDo)
+    public function update(Request $request, Album $whatWeDo): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
@@ -143,7 +145,7 @@ class WhatWeDoController extends Controller
     /**
      * Remove the specified album
      */
-    public function destroy(Album $whatWeDo)
+    public function destroy(Album $whatWeDo): JsonResponse
     {
         try {
             $this->albumService->deleteAlbum($whatWeDo);
@@ -157,7 +159,7 @@ class WhatWeDoController extends Controller
     /**
      * Activate an album
      */
-    public function activate(Album $whatWeDo)
+    public function activate(Album $whatWeDo): JsonResponse
     {
         try {
             $this->albumService->updateStatus($whatWeDo, 'active');
@@ -171,7 +173,7 @@ class WhatWeDoController extends Controller
     /**
      * Deactivate an album
      */
-    public function deactivate(Album $whatWeDo)
+    public function deactivate(Album $whatWeDo): JsonResponse
     {
         try {
             $this->albumService->updateStatus($whatWeDo, 'inactive');
@@ -185,7 +187,7 @@ class WhatWeDoController extends Controller
     /**
      * Add images to an album
      */
-    public function addImages(Request $request, Album $whatWeDo)
+    public function addImages(Request $request, Album $whatWeDo): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'images' => 'required|array',
@@ -219,7 +221,7 @@ class WhatWeDoController extends Controller
     /**
      * Delete a single image
      */
-    public function deleteImage(Album $whatWeDo, AlbumImage $image)
+    public function deleteImage(Album $whatWeDo, AlbumImage $image): JsonResponse
     {
         try {
             if ($image->album_id !== $whatWeDo->id) {

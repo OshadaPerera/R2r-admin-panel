@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Album;
 use App\Models\AlbumImage;
 use App\Services\AlbumService;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -12,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 
 class GalleryController extends Controller
 {
-    protected $albumService;
+    protected AlbumService $albumService;
 
     public function __construct(AlbumService $albumService)
     {
@@ -22,7 +24,7 @@ class GalleryController extends Controller
     /**
      * Display a listing of Gallery albums
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $status = $request->input('status', 'all');
         $albums = $this->albumService->getAlbumsByType('gallery', $status);
@@ -33,7 +35,7 @@ class GalleryController extends Controller
     /**
      * Show the form for creating a new album
      */
-    public function create()
+    public function create(): View
     {
         return view('gallery.create');
     }
@@ -41,7 +43,7 @@ class GalleryController extends Controller
     /**
      * Store a newly created album
      */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
@@ -82,7 +84,7 @@ class GalleryController extends Controller
     /**
      * Display the specified album
      */
-    public function show(Album $gallery)
+    public function show(Album $gallery): View
     {
         $album = $this->albumService->getAlbumWithImages($gallery->id);
 
@@ -92,7 +94,7 @@ class GalleryController extends Controller
     /**
      * Show the form for editing the specified album
      */
-    public function edit(Album $gallery)
+    public function edit(Album $gallery): View
     {
         return view('gallery.edit', ['album' => $gallery]);
     }
@@ -100,7 +102,7 @@ class GalleryController extends Controller
     /**
      * Update the specified album
      */
-    public function update(Request $request, Album $gallery)
+    public function update(Request $request, Album $gallery): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
@@ -143,7 +145,7 @@ class GalleryController extends Controller
     /**
      * Remove the specified album
      */
-    public function destroy(Album $gallery)
+    public function destroy(Album $gallery): JsonResponse
     {
         try {
             $this->albumService->deleteAlbum($gallery);
@@ -157,7 +159,7 @@ class GalleryController extends Controller
     /**
      * Activate an album
      */
-    public function activate(Album $gallery)
+    public function activate(Album $gallery): JsonResponse
     {
         try {
             $this->albumService->updateStatus($gallery, 'active');
@@ -171,7 +173,7 @@ class GalleryController extends Controller
     /**
      * Deactivate an album
      */
-    public function deactivate(Album $gallery)
+    public function deactivate(Album $gallery): JsonResponse
     {
         try {
             $this->albumService->updateStatus($gallery, 'inactive');
@@ -185,7 +187,7 @@ class GalleryController extends Controller
     /**
      * Add images to an album
      */
-    public function addImages(Request $request, Album $gallery)
+    public function addImages(Request $request, Album $gallery): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'images' => 'required|array',
@@ -219,7 +221,7 @@ class GalleryController extends Controller
     /**
      * Delete a single image
      */
-    public function deleteImage(Album $gallery, AlbumImage $image)
+    public function deleteImage(Album $gallery, AlbumImage $image): JsonResponse
     {
         try {
             if ($image->album_id !== $gallery->id) {

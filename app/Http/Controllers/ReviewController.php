@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Review;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 
 class ReviewController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
 
         // Get the status filter from the request
@@ -22,7 +24,7 @@ class ReviewController extends Controller
         return view('reviews.index', compact('reviews', 'status'));
     }
 
-    public function destroy(Review $review)
+    public function destroy(Review $review): JsonResponse
     {
 
         $review->delete();
@@ -30,7 +32,7 @@ class ReviewController extends Controller
         return Response::jsonResponse(true, 'Review deleted successfully', ['redirect' => route('reviews.index')]);
     }
 
-    public function activate(Review $review)
+    public function activate(Review $review): JsonResponse
     {
 
         $review->update(['status' => 'active']);
@@ -38,7 +40,7 @@ class ReviewController extends Controller
         return Response::jsonResponse(true, 'Review activated successfully', ['redirect' => route('reviews.index')]);
     }
 
-    public function deactivate(Review $review)
+    public function deactivate(Review $review): JsonResponse
     {
 
         $review->update(['status' => 'inactive']);

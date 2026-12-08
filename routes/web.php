@@ -91,7 +91,6 @@ Route::middleware(['auth'])->group(function () {
         Route::prefix('business-profile')->name('business-profile.')->controller(BusinessProfileController::class)->group(function () {
             Route::get('/', 'index')->name('index')->middleware('can:view business profile');
             Route::post('/', 'store')->name('store')->middleware('can:create business profile');
-            Route::get('/{id}', 'show')->name('show')->middleware('can:view business profile');
             Route::put('/{id}', 'update')->name('update')->middleware('can:update business profile');
             Route::delete('/{id}', 'destroy')->name('destroy')->middleware('can:delete business profile');
         });

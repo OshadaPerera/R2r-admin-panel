@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Video;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
@@ -12,7 +14,7 @@ class VideoController extends Controller
     /**
      * Display a listing of videos
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $status = $request->input('status', 'all');
 
@@ -30,7 +32,7 @@ class VideoController extends Controller
     /**
      * Show the form for creating a new video
      */
-    public function create()
+    public function create(): View
     {
         return view('videos.create');
     }
@@ -38,7 +40,7 @@ class VideoController extends Controller
     /**
      * Store a newly created video
      */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'title' => 'nullable|string|max:255',
@@ -62,17 +64,9 @@ class VideoController extends Controller
     }
 
     /**
-     * Display the specified video
-     */
-    public function show(Video $video)
-    {
-        return view('videos.show', compact('video'));
-    }
-
-    /**
      * Show the form for editing the specified video
      */
-    public function edit(Video $video)
+    public function edit(Video $video): View
     {
         return view('videos.edit', compact('video'));
     }
@@ -80,7 +74,7 @@ class VideoController extends Controller
     /**
      * Update the specified video
      */
-    public function update(Request $request, Video $video)
+    public function update(Request $request, Video $video): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'title' => 'nullable|string|max:255',
@@ -106,7 +100,7 @@ class VideoController extends Controller
     /**
      * Remove the specified video
      */
-    public function destroy(Video $video)
+    public function destroy(Video $video): JsonResponse
     {
         try {
             $video->delete();
@@ -120,7 +114,7 @@ class VideoController extends Controller
     /**
      * Activate a video
      */
-    public function activate(Video $video)
+    public function activate(Video $video): JsonResponse
     {
         try {
             $video->update(['status' => 'active']);
@@ -134,7 +128,7 @@ class VideoController extends Controller
     /**
      * Deactivate a video
      */
-    public function deactivate(Video $video)
+    public function deactivate(Video $video): JsonResponse
     {
         try {
             $video->update(['status' => 'inactive']);

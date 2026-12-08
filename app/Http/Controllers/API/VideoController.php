@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\Video;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
 
@@ -12,7 +13,7 @@ class VideoController extends Controller
     /**
      * Display a listing of active videos
      */
-    public function index()
+    public function index(): JsonResponse
     {
         try {
             $videos = Video::select('id', 'title', 'url', 'created_at')
@@ -35,7 +36,7 @@ class VideoController extends Controller
     /**
      * Display the specified video
      */
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
         try {
             $video = Video::where('id', $id)

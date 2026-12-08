@@ -2,9 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property string|null $cover_image_url
+ * @property array<string, mixed> $metadata
+ */
 class Album extends Model
 {
     protected $fillable = [
@@ -29,23 +34,26 @@ class Album extends Model
     /**
      * Get all images for this album
      */
+    /** @return HasMany<AlbumImage, $this> */
     public function images(): HasMany
     {
         return $this->hasMany(AlbumImage::class)->orderBy('order');
     }
 
     /**
-     * Scope a query to only include albums of a given type
+     * @param  Builder<Album>  $query
+     * @return Builder<Album>
      */
-    public function scopeOfType($query, string $type)
+    public function scopeOfType(Builder $query, string $type): Builder
     {
         return $query->where('type', $type);
     }
 
     /**
-     * Scope a query to only include active albums
+     * @param  Builder<Album>  $query
+     * @return Builder<Album>
      */
-    public function scopeActive($query)
+    public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', 'active');
     }

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\SliderSlide;
 use App\Services\SliderService;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
@@ -11,7 +13,7 @@ use Illuminate\Support\Facades\Validator;
 
 class SliderController extends Controller
 {
-    protected $sliderService;
+    protected SliderService $sliderService;
 
     public function __construct(SliderService $sliderService)
     {
@@ -21,7 +23,7 @@ class SliderController extends Controller
     /**
      * Display a listing of slider slides
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $status = $request->input('status', 'all');
         $slides = $this->sliderService->getAllSlides($status);
@@ -32,7 +34,7 @@ class SliderController extends Controller
     /**
      * Show the form for creating a new slide
      */
-    public function create()
+    public function create(): View
     {
         return view('slider.create');
     }
@@ -40,7 +42,7 @@ class SliderController extends Controller
     /**
      * Store a newly created slide
      */
-    public function store(Request $request)
+    public function store(Request $request): JsonResponse
     {
         // Check for file upload errors first
         if ($request->hasFile('media_file')) {
@@ -113,7 +115,7 @@ class SliderController extends Controller
     /**
      * Display the specified slide
      */
-    public function show(SliderSlide $slider)
+    public function show(SliderSlide $slider): View
     {
         return view('slider.show', ['slide' => $slider]);
     }
@@ -121,7 +123,7 @@ class SliderController extends Controller
     /**
      * Show the form for editing the specified slide
      */
-    public function edit(SliderSlide $slider)
+    public function edit(SliderSlide $slider): View
     {
         return view('slider.edit', ['slide' => $slider]);
     }
@@ -129,7 +131,7 @@ class SliderController extends Controller
     /**
      * Update the specified slide
      */
-    public function update(Request $request, SliderSlide $slider)
+    public function update(Request $request, SliderSlide $slider): JsonResponse
     {
         // Check for file upload errors first
         if ($request->hasFile('media_file')) {
@@ -221,7 +223,7 @@ class SliderController extends Controller
     /**
      * Remove the specified slide
      */
-    public function destroy(SliderSlide $slider)
+    public function destroy(SliderSlide $slider): JsonResponse
     {
         try {
             $this->sliderService->deleteSlide($slider);
@@ -235,7 +237,7 @@ class SliderController extends Controller
     /**
      * Activate a slide
      */
-    public function activate(SliderSlide $slider)
+    public function activate(SliderSlide $slider): JsonResponse
     {
         try {
             $this->sliderService->updateStatus($slider, 'active');
@@ -249,7 +251,7 @@ class SliderController extends Controller
     /**
      * Deactivate a slide
      */
-    public function deactivate(SliderSlide $slider)
+    public function deactivate(SliderSlide $slider): JsonResponse
     {
         try {
             $this->sliderService->updateStatus($slider, 'inactive');
@@ -263,7 +265,7 @@ class SliderController extends Controller
     /**
      * Reorder slides
      */
-    public function reorder(Request $request)
+    public function reorder(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
             'slides' => 'required|array',

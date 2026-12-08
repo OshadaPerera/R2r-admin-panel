@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\SliderSlide;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Storage;
@@ -13,7 +14,7 @@ class SliderController extends Controller
     /**
      * Display a listing of slider slides by screen size
      */
-    public function index()
+    public function index(): JsonResponse
     {
         try {
             $screenSize = request()->query('screen_size', 'large');
@@ -50,7 +51,7 @@ class SliderController extends Controller
     /**
      * Display the specified slide
      */
-    public function show(string $id)
+    public function show(string $id): JsonResponse
     {
         try {
             $slide = SliderSlide::where('id', $id)

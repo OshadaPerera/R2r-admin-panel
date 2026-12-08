@@ -4,13 +4,14 @@ namespace App\Services;
 
 use App\Models\Album;
 use App\Models\AlbumImage;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class AlbumService
 {
-    protected $mediaService;
+    protected MediaService $mediaService;
 
     public function __construct(MediaService $mediaService)
     {
@@ -20,7 +21,8 @@ class AlbumService
     /**
      * Get all albums by type with optional status filter
      */
-    public function getAlbumsByType(string $type, ?string $status = 'all')
+    /** @return Collection<int, Album> */
+    public function getAlbumsByType(string $type, ?string $status = 'all'): Collection
     {
         return Album::ofType($type)
             ->with('images')
@@ -34,7 +36,7 @@ class AlbumService
     /**
      * Get a single album with its images
      */
-    public function getAlbumWithImages(int $albumId)
+    public function getAlbumWithImages(int $albumId): Album
     {
         return Album::with('images')->findOrFail($albumId);
     }
@@ -42,7 +44,8 @@ class AlbumService
     /**
      * Create a new album
      */
-    public function createAlbum(array $data, string $type, ?UploadedFile $coverImage = null)
+    /** @param  array<string, mixed>  $data */
+    public function createAlbum(array $data, string $type, ?UploadedFile $coverImage = null): Album
     {
         DB::beginTransaction();
         try {
@@ -77,7 +80,8 @@ class AlbumService
     /**
      * Update an album
      */
-    public function updateAlbum(Album $album, array $data, ?UploadedFile $coverImage = null)
+    /** @param  array<string, mixed>  $data */
+    public function updateAlbum(Album $album, array $data, ?UploadedFile $coverImage = null): Album
     {
         DB::beginTransaction();
         try {
@@ -118,7 +122,7 @@ class AlbumService
     /**
      * Delete an album and all its images
      */
-    public function deleteAlbum(Album $album)
+    public function deleteAlbum(Album $album): bool
     {
         DB::beginTransaction();
         try {
@@ -152,25 +156,28 @@ class AlbumService
     /**
      * Add multiple images to an album
      */
-    public function addImagesToAlbum(Album $album, array $images)
+    /**
+     * @param  array<int, UploadedFile>  $images
+     * @return list<array<string, mixed>>
+     */
+    public function addImagesToAlbum(Album $album, array $images): array
     {
         DB::beginTransaction();
         try {
             $uploadedImages = [];
             $currentMaxOrder = $album->images()->max('order') ?? 0;
 
+            // Callers validate every entry with the `image` rule, so each is an UploadedFile.
             foreach ($images as $index => $image) {
-                if ($image instanceof UploadedFile) {
-                    // Process image: convert to WebP and compress
-                    $path = $this->mediaService->processAlbumImage($image);
-                    $uploadedImages[] = [
-                        'album_id' => $album->id,
-                        'image_path' => $path,
-                        'order' => $currentMaxOrder + $index + 1,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ];
-                }
+                // Process image: convert to WebP and compress
+                $path = $this->mediaService->processAlbumImage($image);
+                $uploadedImages[] = [
+                    'album_id' => $album->id,
+                    'image_path' => $path,
+                    'order' => $currentMaxOrder + $index + 1,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
             }
 
             AlbumImage::insert($uploadedImages);
@@ -196,7 +203,7 @@ class AlbumService
     /**
      * Delete a single image from an album
      */
-    public function deleteImage(AlbumImage $image)
+    public function deleteImage(AlbumImage $image): bool
     {
         DB::beginTransaction();
         try {
@@ -221,7 +228,7 @@ class AlbumService
     /**
      * Update album status
      */
-    public function updateStatus(Album $album, string $status)
+    public function updateStatus(Album $album, string $status): bool
     {
         return $album->update(['status' => $status]);
     }
@@ -229,7 +236,8 @@ class AlbumService
     /**
      * Reorder images in an album
      */
-    public function reorderImages(Album $album, array $imageOrders)
+    /** @param  array<int, array<string, mixed>>  $imageOrders */
+    public function reorderImages(Album $album, array $imageOrders): bool
     {
         DB::beginTransaction();
         try {

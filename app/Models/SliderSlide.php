@@ -2,9 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * @property array<string, mixed> $metadata
+ */
 class SliderSlide extends Model
 {
     protected $fillable = [
@@ -27,25 +31,28 @@ class SliderSlide extends Model
     ];
 
     /**
-     * Scope a query to only include slides of a given screen size
+     * @param  Builder<SliderSlide>  $query
+     * @return Builder<SliderSlide>
      */
-    public function scopeOfScreenSize($query, string $screenSize)
+    public function scopeOfScreenSize(Builder $query, string $screenSize): Builder
     {
         return $query->where('screen_size', $screenSize);
     }
 
     /**
-     * Scope a query to only include active slides
+     * @param  Builder<SliderSlide>  $query
+     * @return Builder<SliderSlide>
      */
-    public function scopeActive($query)
+    public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', 'active');
     }
 
     /**
-     * Scope a query to order slides by order field
+     * @param  Builder<SliderSlide>  $query
+     * @return Builder<SliderSlide>
      */
-    public function scopeOrdered($query)
+    public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('order');
     }
